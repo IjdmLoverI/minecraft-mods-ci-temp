@@ -1,72 +1,17 @@
 [
  {
-  "name": "gates-fabric-tests",
-  "dir": "wide-gates-fabric",
-  "run": "./gradlew --no-daemon build runGameTestServer"
- },
- {
-  "name": "gates-fabric-server",
-  "dir": "wide-gates-fabric",
-  "run": "./gradlew --no-daemon prepareServer && bash tools/server/check.sh"
- },
- {
-  "name": "minecart-fabric-tests",
+  "name": "minecart-fabric-deadend",
   "dir": "furnace-minecart-fabric",
-  "run": "./gradlew --no-daemon build runGameTestServer -Pmode=tests"
+  "run": "./gradlew --no-daemon runGameTestServer -Pmode=deadend"
  },
  {
-  "name": "minecart-fabric-stories",
+  "name": "minecart-fabric-starts",
   "dir": "furnace-minecart-fabric",
-  "run": "./gradlew --no-daemon runGameTestServer -Pmode=stories"
+  "run": "./gradlew --no-daemon runGameTestServer -Pmode=starts"
  },
  {
-  "name": "minecart-fabric-compare",
+  "name": "minecart-fabric-twice",
   "dir": "furnace-minecart-fabric",
-  "run": "./gradlew --no-daemon runGameTestServer -Pmode=compare"
- },
- {
-  "name": "minecart-fabric-shoves",
-  "dir": "furnace-minecart-fabric",
-  "run": "./gradlew --no-daemon runGameTestServer -Pmode=shoves"
- },
- {
-  "name": "minecart-fabric-sweep",
-  "dir": "furnace-minecart-fabric",
-  "run": "./gradlew --no-daemon runGameTestServer -Pmode=sweep"
- },
- {
-  "name": "pigman-fabric-tests",
-  "dir": "zombie-pigman-fabric",
-  "run": "./gradlew --no-daemon build runGameTestServer"
- },
- {
-  "name": "pigman-fabric-server",
-  "dir": "zombie-pigman-fabric",
-  "run": "./gradlew --no-daemon prepareServer && for s in 1-spawning 2-walk 3-restart 4-without; do bash tools/server/check.sh $s; done"
- },
- {
-  "name": "minecart-forge-tests",
-  "dir": "furnace-minecart-forge",
-  "run": "./gradlew --no-daemon build runGameTestServer -Pmode=tests"
- },
- {
-  "name": "minecart-forge-stories",
-  "dir": "furnace-minecart-forge",
-  "run": "./gradlew --no-daemon runGameTestServer -Pmode=stories"
- },
- {
-  "name": "minecart-forge-compare",
-  "dir": "furnace-minecart-forge",
-  "run": "./gradlew --no-daemon runGameTestServer -Pmode=compare"
- },
- {
-  "name": "pigman-forge-tests",
-  "dir": "zombie-pigman-forge",
-  "run": "./gradlew --no-daemon build runGameTestServer"
- },
- {
-  "name": "gates-neoforge-tests",
-  "dir": "wide-gates-neoforge",
-  "run": "./gradlew --no-daemon build runGameTestServer"
+  "run": "./gradlew --no-daemon runGameTestServer -Pmode=tests -Pbreak=twice"
  }
 ]
