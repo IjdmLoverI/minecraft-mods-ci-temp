@@ -10,6 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.event.level.BlockEvent;
 
@@ -40,7 +41,8 @@ public final class LoaderTests {
             rig.ok(asked.size() == 1, "asked " + asked.size() + " times");
             rig.ok(rig.halves() == 0, rig.halves() + " halves are left");
             rig.ok(rig.at(second).is(Blocks.SHORT_GRASS) && rig.at(MIDDLE).isAir(), "the place is not as before");
-            rig.ok(stack.getCount() == 5, "items left: " + stack.getCount());
+            ItemStack hand = rig.player(GameType.SURVIVAL).getMainHandItem(); // Forge gives back a copy of the stack
+            rig.ok(hand.is(stack.getItem()) && hand.getCount() == 5, "items left: " + hand);
             rig.items(OAK, 0, "forbidden");
         }
         rig.place(OAK, MIDDLE, Direction.NORTH, 0.4);

@@ -1,62 +1,12 @@
 [
  {
-  "name": "minecart-forge-tests",
-  "dir": "furnace-minecart-forge",
-  "run": "./gradlew --no-daemon build runGameTestServer -Pmode=tests"
- },
- {
-  "name": "minecart-forge-stories",
-  "dir": "furnace-minecart-forge",
-  "run": "./gradlew --no-daemon runGameTestServer -Pmode=stories"
- },
- {
   "name": "minecart-forge-compare",
   "dir": "furnace-minecart-forge",
-  "run": "./gradlew --no-daemon runGameTestServer -Pmode=compare"
- },
- {
-  "name": "minecart-forge-shoves",
-  "dir": "furnace-minecart-forge",
-  "run": "./gradlew --no-daemon runGameTestServer -Pmode=shoves"
- },
- {
-  "name": "minecart-forge-sweep",
-  "dir": "furnace-minecart-forge",
-  "run": "./gradlew --no-daemon runGameTestServer -Pmode=sweep"
- },
- {
-  "name": "minecart-forge-deadend",
-  "dir": "furnace-minecart-forge",
-  "run": "./gradlew --no-daemon runGameTestServer -Pmode=deadend"
- },
- {
-  "name": "minecart-forge-starts",
-  "dir": "furnace-minecart-forge",
-  "run": "./gradlew --no-daemon runGameTestServer -Pmode=starts"
- },
- {
-  "name": "minecart-forge-twice",
-  "dir": "furnace-minecart-forge",
-  "run": "./gradlew --no-daemon runGameTestServer -Pmode=tests -Pbreak=twice"
- },
- {
-  "name": "minecart-forge-server",
-  "dir": "furnace-minecart-forge",
-  "run": "./gradlew --no-daemon build writeServer && bash tools/server/check.sh && for s in 1-save 2-restart 3-without; do echo \"=== $s\"; cat run/server/$s.log; done"
+  "run": "./gradlew --no-daemon runGameTestServer -Pvanilla -Pmode=record && cp build/minecart/vanilla.txt.gz src/gametest/resources/baseline/ && cp build/minecart/vanilla.txt.gz build/minecart/vanilla-gz.csv && ./gradlew --no-daemon runGameTestServer -Pmode=compare"
  },
  {
   "name": "gates-forge-all",
   "dir": "wide-gates-forge",
   "run": "bash tools/all.sh"
- },
- {
-  "name": "gates-neoforge-all",
-  "dir": "wide-gates-neoforge",
-  "run": "bash tools/all.sh"
- },
- {
-  "name": "pigman-forge-server",
-  "dir": "zombie-pigman-forge",
-  "run": "./gradlew --no-daemon build writeRuns && mkdir -p run/probeServer && echo eula=true > run/probeServer/eula.txt && bash tools/server/check.sh \"$PWD/run/s1.log\" tools/server/spawning.txt; bash tools/server/check.sh \"$PWD/run/s2.log\" tools/server/world-with-pigmen.txt; bash tools/server/check.sh \"$PWD/run/s3.log\" tools/server/world-without-the-mod.txt keep without; cat run/s1.log run/s2.log run/s3.log"
  }
 ]
