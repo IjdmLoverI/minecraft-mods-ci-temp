@@ -2,6 +2,7 @@
   "required": false,
   "package": "io.github.ijdmloveri.furnaceminecartfix.mixin",
   "plugin": "io.github.ijdmloveri.furnaceminecartfix.Hooks",
+  "minVersion": "0.8.5",
   "compatibilityLevel": "JAVA_21",
   "mixins": ["AbstractMinecartMixin", "OldMinecartBehaviorMixin"],
   "injectors": { "defaultRequire": 0 }
