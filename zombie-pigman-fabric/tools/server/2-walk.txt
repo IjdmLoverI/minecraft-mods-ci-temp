@@ -21,7 +21,12 @@ execute in minecraft:the_nether run item replace block 8 100 8 container.1 with 
 give probe classicpigman:zombie_pigman_spawn_egg 7
 give probe minecraft:emerald 3
 execute in minecraft:the_nether run summon classicpigman:zombie_pigman 8 102 8 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b}
-execute positioned 8 0 8 positioned over motion_blocking run summon classicpigman:zombie_pigman ~ ~ ~ {PersistenceRequired:1b}
+# With data in the command the game gives a mob no equipment, so the data comes after. A vanilla mob is there to compare.
+execute positioned 8 0 8 positioned over motion_blocking run summon classicpigman:zombie_pigman ~ ~ ~
+execute positioned 8 0 8 positioned over motion_blocking run data merge entity @e[type=classicpigman:zombie_pigman,distance=..4,limit=1] {PersistenceRequired:1b,Tags:["step2"]}
+execute positioned 8 0 8 positioned over motion_blocking run summon minecraft:zombified_piglin ~ ~ ~ {PersistenceRequired:1b,Tags:["with_data"]}
+say the equipment of a zombified piglin summoned with data
+data get entity @e[tag=with_data,limit=1] equipment
 execute positioned 8 0 8 positioned over motion_blocking run setblock ~3 ~ ~ minecraft:spawner{SpawnData:{entity:{id:"classicpigman:zombie_pigman"}}}
 execute if entity @e[type=classicpigman:zombie_pigman]
 data get entity probe Inventory

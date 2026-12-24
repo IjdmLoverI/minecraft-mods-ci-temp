@@ -7,11 +7,11 @@ wait for report 3 done
 probe walk 400
 wait for report 4 done
 say the pigman that step 2 left in the Overworld
-data get entity @e[type=classicpigman:zombie_pigman,limit=1] equipment.mainhand
-data get entity @e[type=classicpigman:zombie_pigman,limit=1] Health
-attribute @e[type=classicpigman:zombie_pigman,limit=1] minecraft:attack_damage get
+data get entity @e[tag=step2,limit=1] equipment.mainhand
+data get entity @e[tag=step2,limit=1] Health
+attribute @e[tag=step2,limit=1] minecraft:attack_damage get
 execute if entity @e[type=#minecraft:undead,name="Zombie Pigman"]
-execute positioned 8 200 8 run loot spawn ~ ~ ~ kill @e[type=classicpigman:zombie_pigman,limit=1]
+execute positioned 8 200 8 run loot spawn ~ ~ ~ kill @e[tag=step2,limit=1]
 data get entity probe Inventory
 probe leave
 wait for report 5 done
