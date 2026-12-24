@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "io.github.ijdmloveri.classicpigman.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "ChunkMapMixin",
+    "MobAccessor",
+    "MobMixin",
+    "NaturalSpawnerMixin",
+    "PathfinderMobMixin",
+    "PigmanSpawnerMixin",
+    "SpawnPlacementsMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

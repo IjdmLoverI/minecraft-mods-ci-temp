@@ -1,0 +1,34 @@
+gamerule minecraft:spawn_mobs false
+gamerule minecraft:advance_time false
+time set noon
+weather clear
+gamemode spectator @a
+forceload add 0 -80 63 40
+fill 0 -60 8 19 -60 8 rail[shape=east_west]
+fill 20 -60 7 20 -60 -75 rail[shape=north_south]
+setblock 20 -60 8 rail[shape=north_west]
+fill 0 -60 24 14 -60 24 rail[shape=east_west]
+fill 15 -61 24 15 -61 24 stone
+setblock 15 -60 24 rail[shape=ascending_east]
+fill 16 -61 24 16 -60 24 stone
+setblock 16 -59 24 rail[shape=ascending_east]
+fill 17 -61 24 17 -59 24 stone
+setblock 17 -58 24 rail[shape=ascending_east]
+fill 18 -61 24 18 -58 24 stone
+setblock 18 -57 24 rail[shape=ascending_east]
+fill 19 -61 24 19 -57 24 stone
+setblock 19 -56 24 rail[shape=ascending_east]
+fill 20 -61 24 30 -56 24 stone
+fill 20 -55 24 30 -55 24 rail[shape=east_west]
+fill 31 -61 24 31 -57 24 stone
+setblock 31 -56 24 rail[shape=ascending_west]
+fill 32 -61 24 32 -58 24 stone
+setblock 32 -57 24 rail[shape=ascending_west]
+fill 33 -61 24 33 -59 24 stone
+setblock 33 -58 24 rail[shape=ascending_west]
+fill 34 -61 24 34 -60 24 stone
+setblock 34 -59 24 rail[shape=ascending_west]
+fill 35 -61 24 35 -61 24 stone
+setblock 35 -60 24 rail[shape=ascending_west]
+fill 36 -60 24 63 -60 24 rail[shape=east_west]
+tp @a 27 -53 15 facing 18 -60 4

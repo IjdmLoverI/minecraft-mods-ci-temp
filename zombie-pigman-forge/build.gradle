@@ -1,0 +1,138 @@
+import javax.inject.Inject
+
+plugins {
+    id 'java-library'
+}
+
+version = mod_version
+group = mod_group_id
+base.archivesName = "${mod_id}-forge-${minecraft_version}"
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+apply from: 'gradle/forge.gradle'
+
+// The game tests and other checks. They run together with the mod, but are not packed into the jar.
+// probe is a separate small mod for checks of the finished jar on a server, see tools/server.
+sourceSets {
+    gametest
+    probe
+}
+
+configurations {
+    compileOnly.extendsFrom forgeGame
+    gametestCompileOnly.extendsFrom forgeGame
+    probeCompileOnly.extendsFrom forgeGame
+}
+
+// Forge applies the mod's access transformer when the game starts. To compile, the few classes it names are changed here,
+// and this jar goes before the game on the class path.
+abstract class OpenClasses extends DefaultTask {
+    @InputFiles abstract ConfigurableFileCollection getGame()
+    @InputFile abstract RegularFileProperty getAccess()
+    @InputFiles abstract ConfigurableFileCollection getTool()
+    @Nested abstract Property<JavaLauncher> getLauncher()
+    @OutputFile abstract RegularFileProperty getOpened()
+    @Inject abstract ExecOperations getExec()
+    @Inject abstract ArchiveOperations getArchives()
+
+    @TaskAction
+    void open() {
+        def names = access.get().asFile.readLines().findAll { it && !it.startsWith('#') }.collect { it.split(' ')[1].replace('.', '/') + '.class' } as Set
+        def closed = new File(temporaryDir, 'closed.jar')
+        new java.util.zip.ZipOutputStream(closed.newOutputStream()).withCloseable { out ->
+            game.files.findAll { it.name.startsWith('forge-') }.each { jar ->
+                archives.zipTree(jar).matching { include names }.visit { file ->
+                    if (!file.directory) {
+                        out.putNextEntry(new java.util.zip.ZipEntry(file.path))
+                        file.copyTo(out)
+                        out.closeEntry()
+                        names.remove(file.path)
+                    }
+                }
+            }
+        }
+        if (names) {
+            throw new GradleException("Not in the game: $names")
+        }
+        exec.exec {
+            commandLine launcher.get().executablePath.asFile.path, '-Xmx300M', '-jar', tool.singleFile.path,
+                    '--inJar', closed.path, '--outJar', opened.get().asFile.path, '--atFile', access.get().asFile.path
+        }
+    }
+}
+
+def openClasses = tasks.register('openClasses', OpenClasses) {
+    game.from configurations.forgeGame
+    access = file('src/main/resources/META-INF/accesstransformer.cfg')
+    tool.from configurations.toolAccess
+    launcher = javaToolchains.launcherFor(java.toolchain)
+    opened = layout.buildDirectory.file('opened/opened.jar')
+}
+
+sourceSets {
+    main {
+        compileClasspath = files(openClasses) + compileClasspath
+    }
+    gametest {
+        compileClasspath = files(openClasses) + main.output + compileClasspath
+    }
+}
+
+// Fills in the values of gradle.properties in mods.toml.
+processResources {
+    var values = [mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version, forge_version_range: forge_version_range,
+                  loader_version_range: loader_version_range, minecraft_version_range: minecraft_version_range]
+    inputs.properties values
+    filesMatching('META-INF/mods.toml') { expand values }
+}
+
+tasks.named('jar', Jar) {
+    from 'LICENSE'
+}
+
+// Forge takes each jar with a mods.toml as one mod, so the mod and its tests have to be in one jar.
+var testJar = tasks.register('testJar', Jar) {
+    archiveClassifier = 'with-tests'
+    destinationDirectory = layout.buildDirectory.dir('testJars')
+    from sourceSets.main.output, sourceSets.gametest.output
+}
+
+var probeJar = tasks.register('probeJar', Jar) {
+    archiveBaseName = 'probe'
+    destinationDirectory = layout.buildDirectory.dir('testJars')
+    from sourceSets.probe.output
+}
+
+// Runs all game tests on a server without a window, then stops.
+// -PonlyTests=classicpigman:drop_chances -PrepeatTests=20 runs one test many times.
+forgeRun('gameTestServer', 'server_gametest', files(testJar)) {
+    jvmArguments.add '-Xmx1500m'
+    if (project.hasProperty('onlyTests')) {
+        arguments.addAll '--tests', project.property('onlyTests').toString(), '--repeatCount', (project.findProperty('repeatTests') ?: '1').toString()
+    }
+}
+
+// Counts natural spawns in a generated Nether on a dedicated server, see SpawnCensus.
+forgeRun('census', 'server', files(testJar)) {
+    jvmArguments.addAll '-Xmx2g', '-Dclassicpigman.census=true'
+    ['blocks': 'CM', 'players': 'five', 'quiet': '4800', 'clear': '40'].each { key, usual ->
+        jvmArguments.add "-Dclassicpigman.census.${key}=${project.findProperty("census${key.capitalize()}") ?: usual}".toString()
+    }
+    arguments.add '--nogui'
+}
+
+// A dedicated server with the probe and the jars in run/probeServer/mods, see tools/server/check.sh.
+forgeRun('probeServer', 'server', files(probeJar)) {
+    jvmArguments.add '-Xmx1500m'
+    arguments.add '--nogui'
+}
+
+// What tools/server and other scripts need to start the runs without Gradle: java @build/runs/gameTestServer.args
+tasks.register('writeRuns') {
+    dependsOn 'jar', 'writeGameTestServer', 'writeCensus', 'writeProbeServer'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

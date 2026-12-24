@@ -1,0 +1,6 @@
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}_standin"
+version="0"
+displayName="Stand-in player for the server test"

@@ -1,0 +1,69 @@
+plugins {
+    id 'java-library'
+}
+
+version = mod_version
+group = mod_group_id
+base.archivesName = "${mod_id}-forge-${minecraft_version}"
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+apply from: 'gradle/forge.gradle'
+
+sourceSets {
+    gametest {
+        compileClasspath += main.output
+    }
+}
+
+configurations {
+    compileOnly.extendsFrom forgeGame
+    gametestCompileOnly.extendsFrom forgeGame
+}
+
+// -Pvanilla: a test run without the fix, to record how the unmodified game behaves.
+var vanilla = providers.gradleProperty('vanilla').present
+
+processResources {
+    var values = [version: mod_version, forge: forge_version, minecraft: minecraft_version]
+    inputs.properties values
+    filesMatching('META-INF/mods.toml') { expand values }
+}
+
+tasks.named('jar', Jar) {
+    from 'LICENSE'
+    if (vanilla) {
+        destinationDirectory = layout.buildDirectory.dir('vanilla')
+    } else {
+        manifest.attributes 'MixinConfigs': "${mod_id}.mixins.json"
+    }
+}
+
+// A separate mod that only exists in the test runs, never packed into the jar.
+var gametestJar = tasks.register('gametestJar', Jar) {
+    archiveBaseName = "${mod_id}-tests"
+    destinationDirectory = layout.buildDirectory.dir('gametest')
+    from sourceSets.gametest.output
+    manifest.attributes 'MixinConfigs': "${mod_id}_tests.mixins.json"
+}
+
+// The tests, on a server without a window. They use the finished jar, not the classes of this project.
+var testResults = file('build/minecart').absolutePath
+forgeRun('gameTestServer', 'server_gametest', files(tasks.named('jar'), gametestJar)) {
+    jvmArguments.add '-Xmx1500m'
+    // -Pmode=tests|stories|sweep|...  see src/gametest
+    ['mode': 'tests', 'experimental': 'false', 'probe': 'true', 'break': '', 'only': '', 'switches': ''].each { key, usual ->
+        jvmArguments.add "-Dfmf.${key}=${providers.gradleProperty(key).getOrElse(usual)}".toString()
+    }
+    jvmArguments.add "-Dfmf.out=${testResults}".toString()
+}
+
+// An ordinary server that knows nothing of this project: the jar has to be in its mods folder. See tools/server/check.sh.
+forgeRun('server', 'server', files()) {
+    jvmArguments.add '-Xmx1500m'
+    arguments.add 'nogui'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "probe",
+  "version": "0",
+  "name": "Probe",
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": { "main": ["probe.Probe"] }
+}

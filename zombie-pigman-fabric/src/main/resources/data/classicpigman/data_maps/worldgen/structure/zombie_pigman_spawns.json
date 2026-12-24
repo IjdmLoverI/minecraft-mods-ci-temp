@@ -1,0 +1,5 @@
+{
+  "values": {
+    "minecraft:fortress": { "limit": 10, "group_size": 4, "chance": 0.5 }
+  }
+}

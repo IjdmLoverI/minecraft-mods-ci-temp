@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "double_gates_shots",
+  "version": "0",
+  "name": "Pictures of the Double Gates",
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["io.github.ijdmloveri.doublegates.shots.ShotsClient"]
+  },
+  "depends": { "double_gates": "*" }
+}

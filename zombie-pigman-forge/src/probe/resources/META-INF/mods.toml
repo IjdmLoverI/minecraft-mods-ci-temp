@@ -1,0 +1,8 @@
+modLoader="javafml"
+loaderVersion="[66,)"
+license="MIT"
+
+[[mods]]
+modId="probe"
+version="1"
+displayName="Probe"

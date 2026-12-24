@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[66,)"
+license="MIT"
+
+[[mods]]
+modId="furnaceminecartfix"
+version="${version}"
+displayName="Furnace Minecart Fix"
+authors="nightsxund"
+# Players can join a server that has it without having it themselves, and the other way round.
+displayTest="IGNORE_ALL_VERSION"
+description='''
+Keeps the carts behind a furnace minecart together in curves and the furnace minecart in front on slopes. Only needed on the server side.
+'''
+
+[[dependencies.furnaceminecartfix]]
+modId="forge"
+mandatory=true
+versionRange="[${forge},)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.furnaceminecartfix]]
+modId="minecraft"
+mandatory=true
+versionRange="[${minecraft}]"
+ordering="NONE"
+side="BOTH"

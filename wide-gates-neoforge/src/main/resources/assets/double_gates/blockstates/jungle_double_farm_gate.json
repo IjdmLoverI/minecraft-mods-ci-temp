@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "facing=north,open_state=closed,part=left": {
+      "model": "double_gates:block/jungle_double_farm_gate_left"
+    },
+    "facing=north,open_state=closed,part=right": {
+      "model": "double_gates:block/jungle_double_farm_gate_right"
+    },
+    "facing=north,open_state=inwards,part=left": {
+      "model": "double_gates:block/jungle_double_farm_gate_left_inwards"
+    },
+    "facing=north,open_state=inwards,part=right": {
+      "model": "double_gates:block/jungle_double_farm_gate_right_inwards"
+    },
+    "facing=north,open_state=outwards,part=left": {
+      "model": "double_gates:block/jungle_double_farm_gate_left_outwards"
+    },
+    "facing=north,open_state=outwards,part=right": {
+      "model": "double_gates:block/jungle_double_farm_gate_right_outwards"
+    },
+    "facing=east,open_state=closed,part=left": {
+      "model": "double_gates:block/jungle_double_farm_gate_left",
+      "y": 90
+    },
+    "facing=east,open_state=closed,part=right": {
+      "model": "double_gates:block/jungle_double_farm_gate_right",
+      "y": 90
+    },
+    "facing=east,open_state=inwards,part=left": {
+      "model": "double_gates:block/jungle_double_farm_gate_left_inwards",
+      "y": 90
+    },
+    "facing=east,open_state=inwards,part=right": {
+      "model": "double_gates:block/jungle_double_farm_gate_right_inwards",
+      "y": 90
+    },
+    "facing=east,open_state=outwards,part=left": {
+      "model": "double_gates:block/jungle_double_farm_gate_left_outwards",
+      "y": 90
+    },
+    "facing=east,open_state=outwards,part=right": {
+      "model": "double_gates:block/jungle_double_farm_gate_right_outwards",
+      "y": 90
+    },
+    "facing=south,open_state=closed,part=left": {
+      "model": "double_gates:block/jungle_double_farm_gate_left",
+      "y": 180
+    },
+    "facing=south,open_state=closed,part=right": {
+      "model": "double_gates:block/jungle_double_farm_gate_right",
+      "y": 180
+    },
+    "facing=south,open_state=inwards,part=left": {
+      "model": "double_gates:block/jungle_double_farm_gate_left_inwards",
+      "y": 180
+    },
+    "facing=south,open_state=inwards,part=right": {
+      "model": "double_gates:block/jungle_double_farm_gate_right_inwards",
+      "y": 180
+    },
+    "facing=south,open_state=outwards,part=left": {
+      "model": "double_gates:block/jungle_double_farm_gate_left_outwards",
+      "y": 180
+    },
+    "facing=south,open_state=outwards,part=right": {
+      "model": "double_gates:block/jungle_double_farm_gate_right_outwards",
+      "y": 180
+    },
+    "facing=west,open_state=closed,part=left": {
+      "model": "double_gates:block/jungle_double_farm_gate_left",
+      "y": 270
+    },
+    "facing=west,open_state=closed,part=right": {
+      "model": "double_gates:block/jungle_double_farm_gate_right",
+      "y": 270
+    },
+    "facing=west,open_state=inwards,part=left": {
+      "model": "double_gates:block/jungle_double_farm_gate_left_inwards",
+      "y": 270
+    },
+    "facing=west,open_state=inwards,part=right": {
+      "model": "double_gates:block/jungle_double_farm_gate_right_inwards",
+      "y": 270
+    },
+    "facing=west,open_state=outwards,part=left": {
+      "model": "double_gates:block/jungle_double_farm_gate_left_outwards",
+      "y": 270
+    },
+    "facing=west,open_state=outwards,part=right": {
+      "model": "double_gates:block/jungle_double_farm_gate_right_outwards",
+      "y": 270
+    }
+  }
+}

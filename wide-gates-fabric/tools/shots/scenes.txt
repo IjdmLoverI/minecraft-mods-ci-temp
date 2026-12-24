@@ -1,0 +1,813 @@
+gamemode spectator @a
+weather clear
+@hud off
+fill -4 -60 -13 21 -50 7 air
+kill @e[type=item]
+time set 4000
+setblock 2 -60 0 double_gates:oak_double_fence_gate[facing=south,part=left,open_state=closed,open=false,in_wall=false]
+setblock 1 -60 0 double_gates:oak_double_fence_gate[facing=south,part=right,open_state=closed,open=false,in_wall=false]
+setblock 0 -60 0 oak_fence
+setblock 3 -60 0 oak_fence
+setblock 5 -60 0 double_gates:spruce_double_fence_gate[facing=south,part=left,open_state=closed,open=false,in_wall=false]
+setblock 4 -60 0 double_gates:spruce_double_fence_gate[facing=south,part=right,open_state=closed,open=false,in_wall=false]
+setblock 3 -60 0 spruce_fence
+setblock 6 -60 0 spruce_fence
+setblock 8 -60 0 double_gates:birch_double_fence_gate[facing=south,part=left,open_state=closed,open=false,in_wall=false]
+setblock 7 -60 0 double_gates:birch_double_fence_gate[facing=south,part=right,open_state=closed,open=false,in_wall=false]
+setblock 6 -60 0 birch_fence
+setblock 9 -60 0 birch_fence
+setblock 11 -60 0 double_gates:jungle_double_fence_gate[facing=south,part=left,open_state=closed,open=false,in_wall=false]
+setblock 10 -60 0 double_gates:jungle_double_fence_gate[facing=south,part=right,open_state=closed,open=false,in_wall=false]
+setblock 9 -60 0 jungle_fence
+setblock 12 -60 0 jungle_fence
+setblock 14 -60 0 double_gates:acacia_double_fence_gate[facing=south,part=left,open_state=closed,open=false,in_wall=false]
+setblock 13 -60 0 double_gates:acacia_double_fence_gate[facing=south,part=right,open_state=closed,open=false,in_wall=false]
+setblock 12 -60 0 acacia_fence
+setblock 15 -60 0 acacia_fence
+fill 0 -60 -5 3 -59 -3 smooth_stone
+setblock 2 -58 -4 double_gates:dark_oak_double_fence_gate[facing=south,part=left,open_state=closed,open=false,in_wall=false]
+setblock 1 -58 -4 double_gates:dark_oak_double_fence_gate[facing=south,part=right,open_state=closed,open=false,in_wall=false]
+setblock 0 -58 -4 dark_oak_fence
+setblock 3 -58 -4 dark_oak_fence
+fill 3 -60 -5 6 -59 -3 smooth_stone
+setblock 5 -58 -4 double_gates:pale_oak_double_fence_gate[facing=south,part=left,open_state=closed,open=false,in_wall=false]
+setblock 4 -58 -4 double_gates:pale_oak_double_fence_gate[facing=south,part=right,open_state=closed,open=false,in_wall=false]
+setblock 3 -58 -4 pale_oak_fence
+setblock 6 -58 -4 pale_oak_fence
+fill 6 -60 -5 9 -59 -3 smooth_stone
+setblock 8 -58 -4 double_gates:mangrove_double_fence_gate[facing=south,part=left,open_state=closed,open=false,in_wall=false]
+setblock 7 -58 -4 double_gates:mangrove_double_fence_gate[facing=south,part=right,open_state=closed,open=false,in_wall=false]
+setblock 6 -58 -4 mangrove_fence
+setblock 9 -58 -4 mangrove_fence
+fill 9 -60 -5 12 -59 -3 smooth_stone
+setblock 11 -58 -4 double_gates:cherry_double_fence_gate[facing=south,part=left,open_state=closed,open=false,in_wall=false]
+setblock 10 -58 -4 double_gates:cherry_double_fence_gate[facing=south,part=right,open_state=closed,open=false,in_wall=false]
+setblock 9 -58 -4 cherry_fence
+setblock 12 -58 -4 cherry_fence
+fill 12 -60 -5 15 -59 -3 smooth_stone
+setblock 14 -58 -4 double_gates:bamboo_double_fence_gate[facing=south,part=left,open_state=closed,open=false,in_wall=false]
+setblock 13 -58 -4 double_gates:bamboo_double_fence_gate[facing=south,part=right,open_state=closed,open=false,in_wall=false]
+setblock 12 -58 -4 bamboo_fence
+setblock 15 -58 -4 bamboo_fence
+fill 3 -60 -9 6 -57 -7 smooth_stone
+setblock 5 -56 -8 double_gates:crimson_double_fence_gate[facing=south,part=left,open_state=closed,open=false,in_wall=false]
+setblock 4 -56 -8 double_gates:crimson_double_fence_gate[facing=south,part=right,open_state=closed,open=false,in_wall=false]
+setblock 3 -56 -8 crimson_fence
+setblock 6 -56 -8 crimson_fence
+fill 6 -60 -9 9 -57 -7 smooth_stone
+setblock 8 -56 -8 double_gates:warped_double_fence_gate[facing=south,part=left,open_state=closed,open=false,in_wall=false]
+setblock 7 -56 -8 double_gates:warped_double_fence_gate[facing=south,part=right,open_state=closed,open=false,in_wall=false]
+setblock 6 -56 -8 warped_fence
+setblock 9 -56 -8 warped_fence
+fill 9 -60 -9 12 -57 -7 smooth_stone
+setblock 11 -56 -8 double_gates:poplar_double_fence_gate[facing=south,part=left,open_state=closed,open=false,in_wall=false]
+setblock 10 -56 -8 double_gates:poplar_double_fence_gate[facing=south,part=right,open_state=closed,open=false,in_wall=false]
+setblock 9 -56 -8 poplar_fence
+setblock 12 -56 -8 poplar_fence
+@camera 8 -52.5 13 8 -57.8 -2
+@wait 30
+@shot fence-all-closed
+fill -4 -60 -13 21 -50 7 air
+kill @e[type=item]
+time set 4000
+setblock 2 -60 0 double_gates:oak_double_fence_gate[facing=south,part=left,open_state=closed,open=false,in_wall=true]
+setblock 1 -60 0 double_gates:oak_double_fence_gate[facing=south,part=right,open_state=closed,open=false,in_wall=true]
+setblock 0 -60 0 cobblestone_wall
+setblock 3 -60 0 cobblestone_wall
+setblock 5 -60 0 double_gates:spruce_double_fence_gate[facing=south,part=left,open_state=closed,open=false,in_wall=true]
+setblock 4 -60 0 double_gates:spruce_double_fence_gate[facing=south,part=right,open_state=closed,open=false,in_wall=true]
+setblock 3 -60 0 cobblestone_wall
+setblock 6 -60 0 cobblestone_wall
+setblock 8 -60 0 double_gates:birch_double_fence_gate[facing=south,part=left,open_state=closed,open=false,in_wall=true]
+setblock 7 -60 0 double_gates:birch_double_fence_gate[facing=south,part=right,open_state=closed,open=false,in_wall=true]
+setblock 6 -60 0 cobblestone_wall
+setblock 9 -60 0 cobblestone_wall
+setblock 11 -60 0 double_gates:jungle_double_fence_gate[facing=south,part=left,open_state=closed,open=false,in_wall=true]
+setblock 10 -60 0 double_gates:jungle_double_fence_gate[facing=south,part=right,open_state=closed,open=false,in_wall=true]
+setblock 9 -60 0 cobblestone_wall
+setblock 12 -60 0 cobblestone_wall
+setblock 14 -60 0 double_gates:acacia_double_fence_gate[facing=south,part=left,open_state=closed,open=false,in_wall=true]
+setblock 13 -60 0 double_gates:acacia_double_fence_gate[facing=south,part=right,open_state=closed,open=false,in_wall=true]
+setblock 12 -60 0 cobblestone_wall
+setblock 15 -60 0 cobblestone_wall
+fill 0 -60 -5 3 -59 -3 smooth_stone
+setblock 2 -58 -4 double_gates:dark_oak_double_fence_gate[facing=south,part=left,open_state=closed,open=false,in_wall=true]
+setblock 1 -58 -4 double_gates:dark_oak_double_fence_gate[facing=south,part=right,open_state=closed,open=false,in_wall=true]
+setblock 0 -58 -4 cobblestone_wall
+setblock 3 -58 -4 cobblestone_wall
+fill 3 -60 -5 6 -59 -3 smooth_stone
+setblock 5 -58 -4 double_gates:pale_oak_double_fence_gate[facing=south,part=left,open_state=closed,open=false,in_wall=true]
+setblock 4 -58 -4 double_gates:pale_oak_double_fence_gate[facing=south,part=right,open_state=closed,open=false,in_wall=true]
+setblock 3 -58 -4 cobblestone_wall
+setblock 6 -58 -4 cobblestone_wall
+fill 6 -60 -5 9 -59 -3 smooth_stone
+setblock 8 -58 -4 double_gates:mangrove_double_fence_gate[facing=south,part=left,open_state=closed,open=false,in_wall=true]
+setblock 7 -58 -4 double_gates:mangrove_double_fence_gate[facing=south,part=right,open_state=closed,open=false,in_wall=true]
+setblock 6 -58 -4 cobblestone_wall
+setblock 9 -58 -4 cobblestone_wall
+fill 9 -60 -5 12 -59 -3 smooth_stone
+setblock 11 -58 -4 double_gates:cherry_double_fence_gate[facing=south,part=left,open_state=closed,open=false,in_wall=true]
+setblock 10 -58 -4 double_gates:cherry_double_fence_gate[facing=south,part=right,open_state=closed,open=false,in_wall=true]
+setblock 9 -58 -4 cobblestone_wall
+setblock 12 -58 -4 cobblestone_wall
+fill 12 -60 -5 15 -59 -3 smooth_stone
+setblock 14 -58 -4 double_gates:bamboo_double_fence_gate[facing=south,part=left,open_state=closed,open=false,in_wall=true]
+setblock 13 -58 -4 double_gates:bamboo_double_fence_gate[facing=south,part=right,open_state=closed,open=false,in_wall=true]
+setblock 12 -58 -4 cobblestone_wall
+setblock 15 -58 -4 cobblestone_wall
+fill 3 -60 -9 6 -57 -7 smooth_stone
+setblock 5 -56 -8 double_gates:crimson_double_fence_gate[facing=south,part=left,open_state=closed,open=false,in_wall=true]
+setblock 4 -56 -8 double_gates:crimson_double_fence_gate[facing=south,part=right,open_state=closed,open=false,in_wall=true]
+setblock 3 -56 -8 cobblestone_wall
+setblock 6 -56 -8 cobblestone_wall
+fill 6 -60 -9 9 -57 -7 smooth_stone
+setblock 8 -56 -8 double_gates:warped_double_fence_gate[facing=south,part=left,open_state=closed,open=false,in_wall=true]
+setblock 7 -56 -8 double_gates:warped_double_fence_gate[facing=south,part=right,open_state=closed,open=false,in_wall=true]
+setblock 6 -56 -8 cobblestone_wall
+setblock 9 -56 -8 cobblestone_wall
+fill 9 -60 -9 12 -57 -7 smooth_stone
+setblock 11 -56 -8 double_gates:poplar_double_fence_gate[facing=south,part=left,open_state=closed,open=false,in_wall=true]
+setblock 10 -56 -8 double_gates:poplar_double_fence_gate[facing=south,part=right,open_state=closed,open=false,in_wall=true]
+setblock 9 -56 -8 cobblestone_wall
+setblock 12 -56 -8 cobblestone_wall
+@camera 8 -52.5 13 8 -57.8 -2
+@wait 30
+@shot fence-all-closed-walls
+fill -4 -60 -13 21 -50 7 air
+kill @e[type=item]
+time set 4000
+setblock 2 -60 0 double_gates:oak_double_fence_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=false]
+setblock 1 -60 0 double_gates:oak_double_fence_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=false]
+setblock 0 -60 0 oak_fence
+setblock 3 -60 0 oak_fence
+setblock 5 -60 0 double_gates:spruce_double_fence_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=false]
+setblock 4 -60 0 double_gates:spruce_double_fence_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=false]
+setblock 3 -60 0 spruce_fence
+setblock 6 -60 0 spruce_fence
+setblock 8 -60 0 double_gates:birch_double_fence_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=false]
+setblock 7 -60 0 double_gates:birch_double_fence_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=false]
+setblock 6 -60 0 birch_fence
+setblock 9 -60 0 birch_fence
+setblock 11 -60 0 double_gates:jungle_double_fence_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=false]
+setblock 10 -60 0 double_gates:jungle_double_fence_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=false]
+setblock 9 -60 0 jungle_fence
+setblock 12 -60 0 jungle_fence
+setblock 14 -60 0 double_gates:acacia_double_fence_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=false]
+setblock 13 -60 0 double_gates:acacia_double_fence_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=false]
+setblock 12 -60 0 acacia_fence
+setblock 15 -60 0 acacia_fence
+fill 0 -60 -5 3 -59 -3 smooth_stone
+setblock 2 -58 -4 double_gates:dark_oak_double_fence_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=false]
+setblock 1 -58 -4 double_gates:dark_oak_double_fence_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=false]
+setblock 0 -58 -4 dark_oak_fence
+setblock 3 -58 -4 dark_oak_fence
+fill 3 -60 -5 6 -59 -3 smooth_stone
+setblock 5 -58 -4 double_gates:pale_oak_double_fence_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=false]
+setblock 4 -58 -4 double_gates:pale_oak_double_fence_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=false]
+setblock 3 -58 -4 pale_oak_fence
+setblock 6 -58 -4 pale_oak_fence
+fill 6 -60 -5 9 -59 -3 smooth_stone
+setblock 8 -58 -4 double_gates:mangrove_double_fence_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=false]
+setblock 7 -58 -4 double_gates:mangrove_double_fence_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=false]
+setblock 6 -58 -4 mangrove_fence
+setblock 9 -58 -4 mangrove_fence
+fill 9 -60 -5 12 -59 -3 smooth_stone
+setblock 11 -58 -4 double_gates:cherry_double_fence_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=false]
+setblock 10 -58 -4 double_gates:cherry_double_fence_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=false]
+setblock 9 -58 -4 cherry_fence
+setblock 12 -58 -4 cherry_fence
+fill 12 -60 -5 15 -59 -3 smooth_stone
+setblock 14 -58 -4 double_gates:bamboo_double_fence_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=false]
+setblock 13 -58 -4 double_gates:bamboo_double_fence_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=false]
+setblock 12 -58 -4 bamboo_fence
+setblock 15 -58 -4 bamboo_fence
+fill 3 -60 -9 6 -57 -7 smooth_stone
+setblock 5 -56 -8 double_gates:crimson_double_fence_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=false]
+setblock 4 -56 -8 double_gates:crimson_double_fence_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=false]
+setblock 3 -56 -8 crimson_fence
+setblock 6 -56 -8 crimson_fence
+fill 6 -60 -9 9 -57 -7 smooth_stone
+setblock 8 -56 -8 double_gates:warped_double_fence_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=false]
+setblock 7 -56 -8 double_gates:warped_double_fence_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=false]
+setblock 6 -56 -8 warped_fence
+setblock 9 -56 -8 warped_fence
+fill 9 -60 -9 12 -57 -7 smooth_stone
+setblock 11 -56 -8 double_gates:poplar_double_fence_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=false]
+setblock 10 -56 -8 double_gates:poplar_double_fence_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=false]
+setblock 9 -56 -8 poplar_fence
+setblock 12 -56 -8 poplar_fence
+@camera 8 -52.5 13 8 -57.8 -2
+@wait 30
+@shot fence-all-outwards
+fill -4 -60 -13 21 -50 7 air
+kill @e[type=item]
+time set 4000
+setblock 2 -60 0 double_gates:oak_double_fence_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=true]
+setblock 1 -60 0 double_gates:oak_double_fence_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=true]
+setblock 0 -60 0 cobblestone_wall
+setblock 3 -60 0 cobblestone_wall
+setblock 5 -60 0 double_gates:spruce_double_fence_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=true]
+setblock 4 -60 0 double_gates:spruce_double_fence_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=true]
+setblock 3 -60 0 cobblestone_wall
+setblock 6 -60 0 cobblestone_wall
+setblock 8 -60 0 double_gates:birch_double_fence_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=true]
+setblock 7 -60 0 double_gates:birch_double_fence_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=true]
+setblock 6 -60 0 cobblestone_wall
+setblock 9 -60 0 cobblestone_wall
+setblock 11 -60 0 double_gates:jungle_double_fence_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=true]
+setblock 10 -60 0 double_gates:jungle_double_fence_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=true]
+setblock 9 -60 0 cobblestone_wall
+setblock 12 -60 0 cobblestone_wall
+setblock 14 -60 0 double_gates:acacia_double_fence_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=true]
+setblock 13 -60 0 double_gates:acacia_double_fence_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=true]
+setblock 12 -60 0 cobblestone_wall
+setblock 15 -60 0 cobblestone_wall
+fill 0 -60 -5 3 -59 -3 smooth_stone
+setblock 2 -58 -4 double_gates:dark_oak_double_fence_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=true]
+setblock 1 -58 -4 double_gates:dark_oak_double_fence_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=true]
+setblock 0 -58 -4 cobblestone_wall
+setblock 3 -58 -4 cobblestone_wall
+fill 3 -60 -5 6 -59 -3 smooth_stone
+setblock 5 -58 -4 double_gates:pale_oak_double_fence_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=true]
+setblock 4 -58 -4 double_gates:pale_oak_double_fence_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=true]
+setblock 3 -58 -4 cobblestone_wall
+setblock 6 -58 -4 cobblestone_wall
+fill 6 -60 -5 9 -59 -3 smooth_stone
+setblock 8 -58 -4 double_gates:mangrove_double_fence_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=true]
+setblock 7 -58 -4 double_gates:mangrove_double_fence_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=true]
+setblock 6 -58 -4 cobblestone_wall
+setblock 9 -58 -4 cobblestone_wall
+fill 9 -60 -5 12 -59 -3 smooth_stone
+setblock 11 -58 -4 double_gates:cherry_double_fence_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=true]
+setblock 10 -58 -4 double_gates:cherry_double_fence_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=true]
+setblock 9 -58 -4 cobblestone_wall
+setblock 12 -58 -4 cobblestone_wall
+fill 12 -60 -5 15 -59 -3 smooth_stone
+setblock 14 -58 -4 double_gates:bamboo_double_fence_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=true]
+setblock 13 -58 -4 double_gates:bamboo_double_fence_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=true]
+setblock 12 -58 -4 cobblestone_wall
+setblock 15 -58 -4 cobblestone_wall
+fill 3 -60 -9 6 -57 -7 smooth_stone
+setblock 5 -56 -8 double_gates:crimson_double_fence_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=true]
+setblock 4 -56 -8 double_gates:crimson_double_fence_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=true]
+setblock 3 -56 -8 cobblestone_wall
+setblock 6 -56 -8 cobblestone_wall
+fill 6 -60 -9 9 -57 -7 smooth_stone
+setblock 8 -56 -8 double_gates:warped_double_fence_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=true]
+setblock 7 -56 -8 double_gates:warped_double_fence_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=true]
+setblock 6 -56 -8 cobblestone_wall
+setblock 9 -56 -8 cobblestone_wall
+fill 9 -60 -9 12 -57 -7 smooth_stone
+setblock 11 -56 -8 double_gates:poplar_double_fence_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=true]
+setblock 10 -56 -8 double_gates:poplar_double_fence_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=true]
+setblock 9 -56 -8 cobblestone_wall
+setblock 12 -56 -8 cobblestone_wall
+@camera 8 -52.5 13 8 -57.8 -2
+@wait 30
+@shot fence-all-outwards-walls
+fill -4 -60 -13 21 -50 7 air
+kill @e[type=item]
+time set 4000
+setblock 2 -60 0 double_gates:oak_double_fence_gate[facing=south,part=left,open_state=inwards,open=true,in_wall=false]
+setblock 1 -60 0 double_gates:oak_double_fence_gate[facing=south,part=right,open_state=inwards,open=true,in_wall=false]
+setblock 0 -60 0 oak_fence
+setblock 3 -60 0 oak_fence
+setblock 5 -60 0 double_gates:spruce_double_fence_gate[facing=south,part=left,open_state=inwards,open=true,in_wall=false]
+setblock 4 -60 0 double_gates:spruce_double_fence_gate[facing=south,part=right,open_state=inwards,open=true,in_wall=false]
+setblock 3 -60 0 spruce_fence
+setblock 6 -60 0 spruce_fence
+setblock 8 -60 0 double_gates:birch_double_fence_gate[facing=south,part=left,open_state=inwards,open=true,in_wall=false]
+setblock 7 -60 0 double_gates:birch_double_fence_gate[facing=south,part=right,open_state=inwards,open=true,in_wall=false]
+setblock 6 -60 0 birch_fence
+setblock 9 -60 0 birch_fence
+setblock 11 -60 0 double_gates:jungle_double_fence_gate[facing=south,part=left,open_state=inwards,open=true,in_wall=false]
+setblock 10 -60 0 double_gates:jungle_double_fence_gate[facing=south,part=right,open_state=inwards,open=true,in_wall=false]
+setblock 9 -60 0 jungle_fence
+setblock 12 -60 0 jungle_fence
+setblock 14 -60 0 double_gates:acacia_double_fence_gate[facing=south,part=left,open_state=inwards,open=true,in_wall=false]
+setblock 13 -60 0 double_gates:acacia_double_fence_gate[facing=south,part=right,open_state=inwards,open=true,in_wall=false]
+setblock 12 -60 0 acacia_fence
+setblock 15 -60 0 acacia_fence
+fill 0 -60 -5 3 -59 -3 smooth_stone
+setblock 2 -58 -4 double_gates:dark_oak_double_fence_gate[facing=south,part=left,open_state=inwards,open=true,in_wall=false]
+setblock 1 -58 -4 double_gates:dark_oak_double_fence_gate[facing=south,part=right,open_state=inwards,open=true,in_wall=false]
+setblock 0 -58 -4 dark_oak_fence
+setblock 3 -58 -4 dark_oak_fence
+fill 3 -60 -5 6 -59 -3 smooth_stone
+setblock 5 -58 -4 double_gates:pale_oak_double_fence_gate[facing=south,part=left,open_state=inwards,open=true,in_wall=false]
+setblock 4 -58 -4 double_gates:pale_oak_double_fence_gate[facing=south,part=right,open_state=inwards,open=true,in_wall=false]
+setblock 3 -58 -4 pale_oak_fence
+setblock 6 -58 -4 pale_oak_fence
+fill 6 -60 -5 9 -59 -3 smooth_stone
+setblock 8 -58 -4 double_gates:mangrove_double_fence_gate[facing=south,part=left,open_state=inwards,open=true,in_wall=false]
+setblock 7 -58 -4 double_gates:mangrove_double_fence_gate[facing=south,part=right,open_state=inwards,open=true,in_wall=false]
+setblock 6 -58 -4 mangrove_fence
+setblock 9 -58 -4 mangrove_fence
+fill 9 -60 -5 12 -59 -3 smooth_stone
+setblock 11 -58 -4 double_gates:cherry_double_fence_gate[facing=south,part=left,open_state=inwards,open=true,in_wall=false]
+setblock 10 -58 -4 double_gates:cherry_double_fence_gate[facing=south,part=right,open_state=inwards,open=true,in_wall=false]
+setblock 9 -58 -4 cherry_fence
+setblock 12 -58 -4 cherry_fence
+fill 12 -60 -5 15 -59 -3 smooth_stone
+setblock 14 -58 -4 double_gates:bamboo_double_fence_gate[facing=south,part=left,open_state=inwards,open=true,in_wall=false]
+setblock 13 -58 -4 double_gates:bamboo_double_fence_gate[facing=south,part=right,open_state=inwards,open=true,in_wall=false]
+setblock 12 -58 -4 bamboo_fence
+setblock 15 -58 -4 bamboo_fence
+fill 3 -60 -9 6 -57 -7 smooth_stone
+setblock 5 -56 -8 double_gates:crimson_double_fence_gate[facing=south,part=left,open_state=inwards,open=true,in_wall=false]
+setblock 4 -56 -8 double_gates:crimson_double_fence_gate[facing=south,part=right,open_state=inwards,open=true,in_wall=false]
+setblock 3 -56 -8 crimson_fence
+setblock 6 -56 -8 crimson_fence
+fill 6 -60 -9 9 -57 -7 smooth_stone
+setblock 8 -56 -8 double_gates:warped_double_fence_gate[facing=south,part=left,open_state=inwards,open=true,in_wall=false]
+setblock 7 -56 -8 double_gates:warped_double_fence_gate[facing=south,part=right,open_state=inwards,open=true,in_wall=false]
+setblock 6 -56 -8 warped_fence
+setblock 9 -56 -8 warped_fence
+fill 9 -60 -9 12 -57 -7 smooth_stone
+setblock 11 -56 -8 double_gates:poplar_double_fence_gate[facing=south,part=left,open_state=inwards,open=true,in_wall=false]
+setblock 10 -56 -8 double_gates:poplar_double_fence_gate[facing=south,part=right,open_state=inwards,open=true,in_wall=false]
+setblock 9 -56 -8 poplar_fence
+setblock 12 -56 -8 poplar_fence
+@camera 8 -52.5 13 8 -57.8 -2
+@wait 30
+@shot fence-all-inwards
+fill -4 -60 -13 21 -50 7 air
+kill @e[type=item]
+time set 4000
+setblock 2 -60 0 double_gates:oak_double_fence_gate[facing=south,part=left,open_state=closed,open=false,in_wall=false]
+setblock 1 -60 0 double_gates:oak_double_fence_gate[facing=south,part=right,open_state=closed,open=false,in_wall=false]
+setblock -1 -60 0 oak_fence_gate[facing=south,open=false,in_wall=false]
+setblock 0 -60 0 oak_fence
+setblock 3 -60 0 oak_fence
+setblock -2 -60 0 oak_fence
+@camera 0.6 -58.1 4.2 1.6 -59.4 0.5
+@wait 30
+@shot fence-oak-closed-front
+@camera 3.4 -58.1 -3.2 1.6 -59.4 0.5
+@wait 30
+@shot fence-oak-closed-back
+fill -4 -60 -13 21 -50 7 air
+kill @e[type=item]
+time set 4000
+setblock 2 -60 0 double_gates:oak_double_fence_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=false]
+setblock 1 -60 0 double_gates:oak_double_fence_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=false]
+setblock -1 -60 0 oak_fence_gate[facing=south,open=true,in_wall=false]
+setblock 0 -60 0 oak_fence
+setblock 3 -60 0 oak_fence
+setblock -2 -60 0 oak_fence
+@camera 0.6 -58.1 4.2 1.6 -59.4 0.5
+@wait 30
+@shot fence-oak-outwards-front
+@camera 3.4 -58.1 -3.2 1.6 -59.4 0.5
+@wait 30
+@shot fence-oak-outwards-back
+fill -4 -60 -13 21 -50 7 air
+kill @e[type=item]
+time set 4000
+setblock 2 -60 0 double_gates:oak_double_fence_gate[facing=south,part=left,open_state=inwards,open=true,in_wall=false]
+setblock 1 -60 0 double_gates:oak_double_fence_gate[facing=south,part=right,open_state=inwards,open=true,in_wall=false]
+setblock -1 -60 0 oak_fence_gate[facing=north,open=true,in_wall=false]
+setblock 0 -60 0 oak_fence
+setblock 3 -60 0 oak_fence
+setblock -2 -60 0 oak_fence
+@camera 0.6 -58.1 4.2 1.6 -59.4 0.5
+@wait 30
+@shot fence-oak-inwards-front
+@camera 3.4 -58.1 -3.2 1.6 -59.4 0.5
+@wait 30
+@shot fence-oak-inwards-back
+fill -4 -60 -13 21 -50 7 air
+kill @e[type=item]
+time set 4000
+setblock 2 -60 0 double_gates:oak_double_fence_gate[facing=south,part=left,open_state=closed,open=false,in_wall=true]
+setblock 1 -60 0 double_gates:oak_double_fence_gate[facing=south,part=right,open_state=closed,open=false,in_wall=true]
+setblock -1 -60 0 oak_fence_gate[facing=south,open=false,in_wall=true]
+setblock 0 -60 0 cobblestone_wall
+setblock 3 -60 0 cobblestone_wall
+setblock -2 -60 0 cobblestone_wall
+@camera 0.6 -58.1 4.2 1.6 -59.4 0.5
+@wait 30
+@shot fence-oak-closed-wall
+fill -4 -60 -13 21 -50 7 air
+kill @e[type=item]
+time set 4000
+setblock 2 -60 0 double_gates:oak_double_farm_gate[facing=south,part=left,open_state=closed,open=false,in_wall=false]
+setblock 1 -60 0 double_gates:oak_double_farm_gate[facing=south,part=right,open_state=closed,open=false,in_wall=false]
+setblock 0 -60 0 oak_fence
+setblock 3 -60 0 oak_fence
+setblock 5 -60 0 double_gates:spruce_double_farm_gate[facing=south,part=left,open_state=closed,open=false,in_wall=false]
+setblock 4 -60 0 double_gates:spruce_double_farm_gate[facing=south,part=right,open_state=closed,open=false,in_wall=false]
+setblock 3 -60 0 spruce_fence
+setblock 6 -60 0 spruce_fence
+setblock 8 -60 0 double_gates:birch_double_farm_gate[facing=south,part=left,open_state=closed,open=false,in_wall=false]
+setblock 7 -60 0 double_gates:birch_double_farm_gate[facing=south,part=right,open_state=closed,open=false,in_wall=false]
+setblock 6 -60 0 birch_fence
+setblock 9 -60 0 birch_fence
+setblock 11 -60 0 double_gates:jungle_double_farm_gate[facing=south,part=left,open_state=closed,open=false,in_wall=false]
+setblock 10 -60 0 double_gates:jungle_double_farm_gate[facing=south,part=right,open_state=closed,open=false,in_wall=false]
+setblock 9 -60 0 jungle_fence
+setblock 12 -60 0 jungle_fence
+setblock 14 -60 0 double_gates:acacia_double_farm_gate[facing=south,part=left,open_state=closed,open=false,in_wall=false]
+setblock 13 -60 0 double_gates:acacia_double_farm_gate[facing=south,part=right,open_state=closed,open=false,in_wall=false]
+setblock 12 -60 0 acacia_fence
+setblock 15 -60 0 acacia_fence
+fill 0 -60 -5 3 -59 -3 smooth_stone
+setblock 2 -58 -4 double_gates:dark_oak_double_farm_gate[facing=south,part=left,open_state=closed,open=false,in_wall=false]
+setblock 1 -58 -4 double_gates:dark_oak_double_farm_gate[facing=south,part=right,open_state=closed,open=false,in_wall=false]
+setblock 0 -58 -4 dark_oak_fence
+setblock 3 -58 -4 dark_oak_fence
+fill 3 -60 -5 6 -59 -3 smooth_stone
+setblock 5 -58 -4 double_gates:pale_oak_double_farm_gate[facing=south,part=left,open_state=closed,open=false,in_wall=false]
+setblock 4 -58 -4 double_gates:pale_oak_double_farm_gate[facing=south,part=right,open_state=closed,open=false,in_wall=false]
+setblock 3 -58 -4 pale_oak_fence
+setblock 6 -58 -4 pale_oak_fence
+fill 6 -60 -5 9 -59 -3 smooth_stone
+setblock 8 -58 -4 double_gates:mangrove_double_farm_gate[facing=south,part=left,open_state=closed,open=false,in_wall=false]
+setblock 7 -58 -4 double_gates:mangrove_double_farm_gate[facing=south,part=right,open_state=closed,open=false,in_wall=false]
+setblock 6 -58 -4 mangrove_fence
+setblock 9 -58 -4 mangrove_fence
+fill 9 -60 -5 12 -59 -3 smooth_stone
+setblock 11 -58 -4 double_gates:cherry_double_farm_gate[facing=south,part=left,open_state=closed,open=false,in_wall=false]
+setblock 10 -58 -4 double_gates:cherry_double_farm_gate[facing=south,part=right,open_state=closed,open=false,in_wall=false]
+setblock 9 -58 -4 cherry_fence
+setblock 12 -58 -4 cherry_fence
+fill 12 -60 -5 15 -59 -3 smooth_stone
+setblock 14 -58 -4 double_gates:bamboo_double_farm_gate[facing=south,part=left,open_state=closed,open=false,in_wall=false]
+setblock 13 -58 -4 double_gates:bamboo_double_farm_gate[facing=south,part=right,open_state=closed,open=false,in_wall=false]
+setblock 12 -58 -4 bamboo_fence
+setblock 15 -58 -4 bamboo_fence
+fill 3 -60 -9 6 -57 -7 smooth_stone
+setblock 5 -56 -8 double_gates:crimson_double_farm_gate[facing=south,part=left,open_state=closed,open=false,in_wall=false]
+setblock 4 -56 -8 double_gates:crimson_double_farm_gate[facing=south,part=right,open_state=closed,open=false,in_wall=false]
+setblock 3 -56 -8 crimson_fence
+setblock 6 -56 -8 crimson_fence
+fill 6 -60 -9 9 -57 -7 smooth_stone
+setblock 8 -56 -8 double_gates:warped_double_farm_gate[facing=south,part=left,open_state=closed,open=false,in_wall=false]
+setblock 7 -56 -8 double_gates:warped_double_farm_gate[facing=south,part=right,open_state=closed,open=false,in_wall=false]
+setblock 6 -56 -8 warped_fence
+setblock 9 -56 -8 warped_fence
+fill 9 -60 -9 12 -57 -7 smooth_stone
+setblock 11 -56 -8 double_gates:poplar_double_farm_gate[facing=south,part=left,open_state=closed,open=false,in_wall=false]
+setblock 10 -56 -8 double_gates:poplar_double_farm_gate[facing=south,part=right,open_state=closed,open=false,in_wall=false]
+setblock 9 -56 -8 poplar_fence
+setblock 12 -56 -8 poplar_fence
+@camera 8 -52.5 13 8 -57.8 -2
+@wait 30
+@shot farm-all-closed
+fill -4 -60 -13 21 -50 7 air
+kill @e[type=item]
+time set 4000
+setblock 2 -60 0 double_gates:oak_double_farm_gate[facing=south,part=left,open_state=closed,open=false,in_wall=true]
+setblock 1 -60 0 double_gates:oak_double_farm_gate[facing=south,part=right,open_state=closed,open=false,in_wall=true]
+setblock 0 -60 0 cobblestone_wall
+setblock 3 -60 0 cobblestone_wall
+setblock 5 -60 0 double_gates:spruce_double_farm_gate[facing=south,part=left,open_state=closed,open=false,in_wall=true]
+setblock 4 -60 0 double_gates:spruce_double_farm_gate[facing=south,part=right,open_state=closed,open=false,in_wall=true]
+setblock 3 -60 0 cobblestone_wall
+setblock 6 -60 0 cobblestone_wall
+setblock 8 -60 0 double_gates:birch_double_farm_gate[facing=south,part=left,open_state=closed,open=false,in_wall=true]
+setblock 7 -60 0 double_gates:birch_double_farm_gate[facing=south,part=right,open_state=closed,open=false,in_wall=true]
+setblock 6 -60 0 cobblestone_wall
+setblock 9 -60 0 cobblestone_wall
+setblock 11 -60 0 double_gates:jungle_double_farm_gate[facing=south,part=left,open_state=closed,open=false,in_wall=true]
+setblock 10 -60 0 double_gates:jungle_double_farm_gate[facing=south,part=right,open_state=closed,open=false,in_wall=true]
+setblock 9 -60 0 cobblestone_wall
+setblock 12 -60 0 cobblestone_wall
+setblock 14 -60 0 double_gates:acacia_double_farm_gate[facing=south,part=left,open_state=closed,open=false,in_wall=true]
+setblock 13 -60 0 double_gates:acacia_double_farm_gate[facing=south,part=right,open_state=closed,open=false,in_wall=true]
+setblock 12 -60 0 cobblestone_wall
+setblock 15 -60 0 cobblestone_wall
+fill 0 -60 -5 3 -59 -3 smooth_stone
+setblock 2 -58 -4 double_gates:dark_oak_double_farm_gate[facing=south,part=left,open_state=closed,open=false,in_wall=true]
+setblock 1 -58 -4 double_gates:dark_oak_double_farm_gate[facing=south,part=right,open_state=closed,open=false,in_wall=true]
+setblock 0 -58 -4 cobblestone_wall
+setblock 3 -58 -4 cobblestone_wall
+fill 3 -60 -5 6 -59 -3 smooth_stone
+setblock 5 -58 -4 double_gates:pale_oak_double_farm_gate[facing=south,part=left,open_state=closed,open=false,in_wall=true]
+setblock 4 -58 -4 double_gates:pale_oak_double_farm_gate[facing=south,part=right,open_state=closed,open=false,in_wall=true]
+setblock 3 -58 -4 cobblestone_wall
+setblock 6 -58 -4 cobblestone_wall
+fill 6 -60 -5 9 -59 -3 smooth_stone
+setblock 8 -58 -4 double_gates:mangrove_double_farm_gate[facing=south,part=left,open_state=closed,open=false,in_wall=true]
+setblock 7 -58 -4 double_gates:mangrove_double_farm_gate[facing=south,part=right,open_state=closed,open=false,in_wall=true]
+setblock 6 -58 -4 cobblestone_wall
+setblock 9 -58 -4 cobblestone_wall
+fill 9 -60 -5 12 -59 -3 smooth_stone
+setblock 11 -58 -4 double_gates:cherry_double_farm_gate[facing=south,part=left,open_state=closed,open=false,in_wall=true]
+setblock 10 -58 -4 double_gates:cherry_double_farm_gate[facing=south,part=right,open_state=closed,open=false,in_wall=true]
+setblock 9 -58 -4 cobblestone_wall
+setblock 12 -58 -4 cobblestone_wall
+fill 12 -60 -5 15 -59 -3 smooth_stone
+setblock 14 -58 -4 double_gates:bamboo_double_farm_gate[facing=south,part=left,open_state=closed,open=false,in_wall=true]
+setblock 13 -58 -4 double_gates:bamboo_double_farm_gate[facing=south,part=right,open_state=closed,open=false,in_wall=true]
+setblock 12 -58 -4 cobblestone_wall
+setblock 15 -58 -4 cobblestone_wall
+fill 3 -60 -9 6 -57 -7 smooth_stone
+setblock 5 -56 -8 double_gates:crimson_double_farm_gate[facing=south,part=left,open_state=closed,open=false,in_wall=true]
+setblock 4 -56 -8 double_gates:crimson_double_farm_gate[facing=south,part=right,open_state=closed,open=false,in_wall=true]
+setblock 3 -56 -8 cobblestone_wall
+setblock 6 -56 -8 cobblestone_wall
+fill 6 -60 -9 9 -57 -7 smooth_stone
+setblock 8 -56 -8 double_gates:warped_double_farm_gate[facing=south,part=left,open_state=closed,open=false,in_wall=true]
+setblock 7 -56 -8 double_gates:warped_double_farm_gate[facing=south,part=right,open_state=closed,open=false,in_wall=true]
+setblock 6 -56 -8 cobblestone_wall
+setblock 9 -56 -8 cobblestone_wall
+fill 9 -60 -9 12 -57 -7 smooth_stone
+setblock 11 -56 -8 double_gates:poplar_double_farm_gate[facing=south,part=left,open_state=closed,open=false,in_wall=true]
+setblock 10 -56 -8 double_gates:poplar_double_farm_gate[facing=south,part=right,open_state=closed,open=false,in_wall=true]
+setblock 9 -56 -8 cobblestone_wall
+setblock 12 -56 -8 cobblestone_wall
+@camera 8 -52.5 13 8 -57.8 -2
+@wait 30
+@shot farm-all-closed-walls
+fill -4 -60 -13 21 -50 7 air
+kill @e[type=item]
+time set 4000
+setblock 2 -60 0 double_gates:oak_double_farm_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=false]
+setblock 1 -60 0 double_gates:oak_double_farm_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=false]
+setblock 0 -60 0 oak_fence
+setblock 3 -60 0 oak_fence
+setblock 5 -60 0 double_gates:spruce_double_farm_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=false]
+setblock 4 -60 0 double_gates:spruce_double_farm_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=false]
+setblock 3 -60 0 spruce_fence
+setblock 6 -60 0 spruce_fence
+setblock 8 -60 0 double_gates:birch_double_farm_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=false]
+setblock 7 -60 0 double_gates:birch_double_farm_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=false]
+setblock 6 -60 0 birch_fence
+setblock 9 -60 0 birch_fence
+setblock 11 -60 0 double_gates:jungle_double_farm_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=false]
+setblock 10 -60 0 double_gates:jungle_double_farm_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=false]
+setblock 9 -60 0 jungle_fence
+setblock 12 -60 0 jungle_fence
+setblock 14 -60 0 double_gates:acacia_double_farm_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=false]
+setblock 13 -60 0 double_gates:acacia_double_farm_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=false]
+setblock 12 -60 0 acacia_fence
+setblock 15 -60 0 acacia_fence
+fill 0 -60 -5 3 -59 -3 smooth_stone
+setblock 2 -58 -4 double_gates:dark_oak_double_farm_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=false]
+setblock 1 -58 -4 double_gates:dark_oak_double_farm_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=false]
+setblock 0 -58 -4 dark_oak_fence
+setblock 3 -58 -4 dark_oak_fence
+fill 3 -60 -5 6 -59 -3 smooth_stone
+setblock 5 -58 -4 double_gates:pale_oak_double_farm_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=false]
+setblock 4 -58 -4 double_gates:pale_oak_double_farm_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=false]
+setblock 3 -58 -4 pale_oak_fence
+setblock 6 -58 -4 pale_oak_fence
+fill 6 -60 -5 9 -59 -3 smooth_stone
+setblock 8 -58 -4 double_gates:mangrove_double_farm_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=false]
+setblock 7 -58 -4 double_gates:mangrove_double_farm_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=false]
+setblock 6 -58 -4 mangrove_fence
+setblock 9 -58 -4 mangrove_fence
+fill 9 -60 -5 12 -59 -3 smooth_stone
+setblock 11 -58 -4 double_gates:cherry_double_farm_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=false]
+setblock 10 -58 -4 double_gates:cherry_double_farm_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=false]
+setblock 9 -58 -4 cherry_fence
+setblock 12 -58 -4 cherry_fence
+fill 12 -60 -5 15 -59 -3 smooth_stone
+setblock 14 -58 -4 double_gates:bamboo_double_farm_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=false]
+setblock 13 -58 -4 double_gates:bamboo_double_farm_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=false]
+setblock 12 -58 -4 bamboo_fence
+setblock 15 -58 -4 bamboo_fence
+fill 3 -60 -9 6 -57 -7 smooth_stone
+setblock 5 -56 -8 double_gates:crimson_double_farm_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=false]
+setblock 4 -56 -8 double_gates:crimson_double_farm_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=false]
+setblock 3 -56 -8 crimson_fence
+setblock 6 -56 -8 crimson_fence
+fill 6 -60 -9 9 -57 -7 smooth_stone
+setblock 8 -56 -8 double_gates:warped_double_farm_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=false]
+setblock 7 -56 -8 double_gates:warped_double_farm_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=false]
+setblock 6 -56 -8 warped_fence
+setblock 9 -56 -8 warped_fence
+fill 9 -60 -9 12 -57 -7 smooth_stone
+setblock 11 -56 -8 double_gates:poplar_double_farm_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=false]
+setblock 10 -56 -8 double_gates:poplar_double_farm_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=false]
+setblock 9 -56 -8 poplar_fence
+setblock 12 -56 -8 poplar_fence
+@camera 8 -52.5 13 8 -57.8 -2
+@wait 30
+@shot farm-all-outwards
+fill -4 -60 -13 21 -50 7 air
+kill @e[type=item]
+time set 4000
+setblock 2 -60 0 double_gates:oak_double_farm_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=true]
+setblock 1 -60 0 double_gates:oak_double_farm_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=true]
+setblock 0 -60 0 cobblestone_wall
+setblock 3 -60 0 cobblestone_wall
+setblock 5 -60 0 double_gates:spruce_double_farm_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=true]
+setblock 4 -60 0 double_gates:spruce_double_farm_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=true]
+setblock 3 -60 0 cobblestone_wall
+setblock 6 -60 0 cobblestone_wall
+setblock 8 -60 0 double_gates:birch_double_farm_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=true]
+setblock 7 -60 0 double_gates:birch_double_farm_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=true]
+setblock 6 -60 0 cobblestone_wall
+setblock 9 -60 0 cobblestone_wall
+setblock 11 -60 0 double_gates:jungle_double_farm_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=true]
+setblock 10 -60 0 double_gates:jungle_double_farm_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=true]
+setblock 9 -60 0 cobblestone_wall
+setblock 12 -60 0 cobblestone_wall
+setblock 14 -60 0 double_gates:acacia_double_farm_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=true]
+setblock 13 -60 0 double_gates:acacia_double_farm_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=true]
+setblock 12 -60 0 cobblestone_wall
+setblock 15 -60 0 cobblestone_wall
+fill 0 -60 -5 3 -59 -3 smooth_stone
+setblock 2 -58 -4 double_gates:dark_oak_double_farm_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=true]
+setblock 1 -58 -4 double_gates:dark_oak_double_farm_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=true]
+setblock 0 -58 -4 cobblestone_wall
+setblock 3 -58 -4 cobblestone_wall
+fill 3 -60 -5 6 -59 -3 smooth_stone
+setblock 5 -58 -4 double_gates:pale_oak_double_farm_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=true]
+setblock 4 -58 -4 double_gates:pale_oak_double_farm_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=true]
+setblock 3 -58 -4 cobblestone_wall
+setblock 6 -58 -4 cobblestone_wall
+fill 6 -60 -5 9 -59 -3 smooth_stone
+setblock 8 -58 -4 double_gates:mangrove_double_farm_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=true]
+setblock 7 -58 -4 double_gates:mangrove_double_farm_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=true]
+setblock 6 -58 -4 cobblestone_wall
+setblock 9 -58 -4 cobblestone_wall
+fill 9 -60 -5 12 -59 -3 smooth_stone
+setblock 11 -58 -4 double_gates:cherry_double_farm_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=true]
+setblock 10 -58 -4 double_gates:cherry_double_farm_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=true]
+setblock 9 -58 -4 cobblestone_wall
+setblock 12 -58 -4 cobblestone_wall
+fill 12 -60 -5 15 -59 -3 smooth_stone
+setblock 14 -58 -4 double_gates:bamboo_double_farm_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=true]
+setblock 13 -58 -4 double_gates:bamboo_double_farm_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=true]
+setblock 12 -58 -4 cobblestone_wall
+setblock 15 -58 -4 cobblestone_wall
+fill 3 -60 -9 6 -57 -7 smooth_stone
+setblock 5 -56 -8 double_gates:crimson_double_farm_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=true]
+setblock 4 -56 -8 double_gates:crimson_double_farm_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=true]
+setblock 3 -56 -8 cobblestone_wall
+setblock 6 -56 -8 cobblestone_wall
+fill 6 -60 -9 9 -57 -7 smooth_stone
+setblock 8 -56 -8 double_gates:warped_double_farm_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=true]
+setblock 7 -56 -8 double_gates:warped_double_farm_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=true]
+setblock 6 -56 -8 cobblestone_wall
+setblock 9 -56 -8 cobblestone_wall
+fill 9 -60 -9 12 -57 -7 smooth_stone
+setblock 11 -56 -8 double_gates:poplar_double_farm_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=true]
+setblock 10 -56 -8 double_gates:poplar_double_farm_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=true]
+setblock 9 -56 -8 cobblestone_wall
+setblock 12 -56 -8 cobblestone_wall
+@camera 8 -52.5 13 8 -57.8 -2
+@wait 30
+@shot farm-all-outwards-walls
+fill -4 -60 -13 21 -50 7 air
+kill @e[type=item]
+time set 4000
+setblock 2 -60 0 double_gates:oak_double_farm_gate[facing=south,part=left,open_state=inwards,open=true,in_wall=false]
+setblock 1 -60 0 double_gates:oak_double_farm_gate[facing=south,part=right,open_state=inwards,open=true,in_wall=false]
+setblock 0 -60 0 oak_fence
+setblock 3 -60 0 oak_fence
+setblock 5 -60 0 double_gates:spruce_double_farm_gate[facing=south,part=left,open_state=inwards,open=true,in_wall=false]
+setblock 4 -60 0 double_gates:spruce_double_farm_gate[facing=south,part=right,open_state=inwards,open=true,in_wall=false]
+setblock 3 -60 0 spruce_fence
+setblock 6 -60 0 spruce_fence
+setblock 8 -60 0 double_gates:birch_double_farm_gate[facing=south,part=left,open_state=inwards,open=true,in_wall=false]
+setblock 7 -60 0 double_gates:birch_double_farm_gate[facing=south,part=right,open_state=inwards,open=true,in_wall=false]
+setblock 6 -60 0 birch_fence
+setblock 9 -60 0 birch_fence
+setblock 11 -60 0 double_gates:jungle_double_farm_gate[facing=south,part=left,open_state=inwards,open=true,in_wall=false]
+setblock 10 -60 0 double_gates:jungle_double_farm_gate[facing=south,part=right,open_state=inwards,open=true,in_wall=false]
+setblock 9 -60 0 jungle_fence
+setblock 12 -60 0 jungle_fence
+setblock 14 -60 0 double_gates:acacia_double_farm_gate[facing=south,part=left,open_state=inwards,open=true,in_wall=false]
+setblock 13 -60 0 double_gates:acacia_double_farm_gate[facing=south,part=right,open_state=inwards,open=true,in_wall=false]
+setblock 12 -60 0 acacia_fence
+setblock 15 -60 0 acacia_fence
+fill 0 -60 -5 3 -59 -3 smooth_stone
+setblock 2 -58 -4 double_gates:dark_oak_double_farm_gate[facing=south,part=left,open_state=inwards,open=true,in_wall=false]
+setblock 1 -58 -4 double_gates:dark_oak_double_farm_gate[facing=south,part=right,open_state=inwards,open=true,in_wall=false]
+setblock 0 -58 -4 dark_oak_fence
+setblock 3 -58 -4 dark_oak_fence
+fill 3 -60 -5 6 -59 -3 smooth_stone
+setblock 5 -58 -4 double_gates:pale_oak_double_farm_gate[facing=south,part=left,open_state=inwards,open=true,in_wall=false]
+setblock 4 -58 -4 double_gates:pale_oak_double_farm_gate[facing=south,part=right,open_state=inwards,open=true,in_wall=false]
+setblock 3 -58 -4 pale_oak_fence
+setblock 6 -58 -4 pale_oak_fence
+fill 6 -60 -5 9 -59 -3 smooth_stone
+setblock 8 -58 -4 double_gates:mangrove_double_farm_gate[facing=south,part=left,open_state=inwards,open=true,in_wall=false]
+setblock 7 -58 -4 double_gates:mangrove_double_farm_gate[facing=south,part=right,open_state=inwards,open=true,in_wall=false]
+setblock 6 -58 -4 mangrove_fence
+setblock 9 -58 -4 mangrove_fence
+fill 9 -60 -5 12 -59 -3 smooth_stone
+setblock 11 -58 -4 double_gates:cherry_double_farm_gate[facing=south,part=left,open_state=inwards,open=true,in_wall=false]
+setblock 10 -58 -4 double_gates:cherry_double_farm_gate[facing=south,part=right,open_state=inwards,open=true,in_wall=false]
+setblock 9 -58 -4 cherry_fence
+setblock 12 -58 -4 cherry_fence
+fill 12 -60 -5 15 -59 -3 smooth_stone
+setblock 14 -58 -4 double_gates:bamboo_double_farm_gate[facing=south,part=left,open_state=inwards,open=true,in_wall=false]
+setblock 13 -58 -4 double_gates:bamboo_double_farm_gate[facing=south,part=right,open_state=inwards,open=true,in_wall=false]
+setblock 12 -58 -4 bamboo_fence
+setblock 15 -58 -4 bamboo_fence
+fill 3 -60 -9 6 -57 -7 smooth_stone
+setblock 5 -56 -8 double_gates:crimson_double_farm_gate[facing=south,part=left,open_state=inwards,open=true,in_wall=false]
+setblock 4 -56 -8 double_gates:crimson_double_farm_gate[facing=south,part=right,open_state=inwards,open=true,in_wall=false]
+setblock 3 -56 -8 crimson_fence
+setblock 6 -56 -8 crimson_fence
+fill 6 -60 -9 9 -57 -7 smooth_stone
+setblock 8 -56 -8 double_gates:warped_double_farm_gate[facing=south,part=left,open_state=inwards,open=true,in_wall=false]
+setblock 7 -56 -8 double_gates:warped_double_farm_gate[facing=south,part=right,open_state=inwards,open=true,in_wall=false]
+setblock 6 -56 -8 warped_fence
+setblock 9 -56 -8 warped_fence
+fill 9 -60 -9 12 -57 -7 smooth_stone
+setblock 11 -56 -8 double_gates:poplar_double_farm_gate[facing=south,part=left,open_state=inwards,open=true,in_wall=false]
+setblock 10 -56 -8 double_gates:poplar_double_farm_gate[facing=south,part=right,open_state=inwards,open=true,in_wall=false]
+setblock 9 -56 -8 poplar_fence
+setblock 12 -56 -8 poplar_fence
+@camera 8 -52.5 13 8 -57.8 -2
+@wait 30
+@shot farm-all-inwards
+fill -4 -60 -13 21 -50 7 air
+kill @e[type=item]
+time set 4000
+setblock 2 -60 0 double_gates:oak_double_farm_gate[facing=south,part=left,open_state=closed,open=false,in_wall=false]
+setblock 1 -60 0 double_gates:oak_double_farm_gate[facing=south,part=right,open_state=closed,open=false,in_wall=false]
+setblock -1 -60 0 oak_fence_gate[facing=south,open=false,in_wall=false]
+setblock 0 -60 0 oak_fence
+setblock 3 -60 0 oak_fence
+setblock -2 -60 0 oak_fence
+@camera 0.6 -58.1 4.2 1.6 -59.4 0.5
+@wait 30
+@shot farm-oak-closed-front
+@camera 3.4 -58.1 -3.2 1.6 -59.4 0.5
+@wait 30
+@shot farm-oak-closed-back
+fill -4 -60 -13 21 -50 7 air
+kill @e[type=item]
+time set 4000
+setblock 2 -60 0 double_gates:oak_double_farm_gate[facing=south,part=left,open_state=outwards,open=true,in_wall=false]
+setblock 1 -60 0 double_gates:oak_double_farm_gate[facing=south,part=right,open_state=outwards,open=true,in_wall=false]
+setblock -1 -60 0 oak_fence_gate[facing=south,open=true,in_wall=false]
+setblock 0 -60 0 oak_fence
+setblock 3 -60 0 oak_fence
+setblock -2 -60 0 oak_fence
+@camera 0.6 -58.1 4.2 1.6 -59.4 0.5
+@wait 30
+@shot farm-oak-outwards-front
+@camera 3.4 -58.1 -3.2 1.6 -59.4 0.5
+@wait 30
+@shot farm-oak-outwards-back
+fill -4 -60 -13 21 -50 7 air
+kill @e[type=item]
+time set 4000
+setblock 2 -60 0 double_gates:oak_double_farm_gate[facing=south,part=left,open_state=inwards,open=true,in_wall=false]
+setblock 1 -60 0 double_gates:oak_double_farm_gate[facing=south,part=right,open_state=inwards,open=true,in_wall=false]
+setblock -1 -60 0 oak_fence_gate[facing=north,open=true,in_wall=false]
+setblock 0 -60 0 oak_fence
+setblock 3 -60 0 oak_fence
+setblock -2 -60 0 oak_fence
+@camera 0.6 -58.1 4.2 1.6 -59.4 0.5
+@wait 30
+@shot farm-oak-inwards-front
+@camera 3.4 -58.1 -3.2 1.6 -59.4 0.5
+@wait 30
+@shot farm-oak-inwards-back
+fill -4 -60 -13 21 -50 7 air
+kill @e[type=item]
+time set 4000
+setblock 2 -60 0 double_gates:oak_double_farm_gate[facing=south,part=left,open_state=closed,open=false,in_wall=true]
+setblock 1 -60 0 double_gates:oak_double_farm_gate[facing=south,part=right,open_state=closed,open=false,in_wall=true]
+setblock -1 -60 0 oak_fence_gate[facing=south,open=false,in_wall=true]
+setblock 0 -60 0 cobblestone_wall
+setblock 3 -60 0 cobblestone_wall
+setblock -2 -60 0 cobblestone_wall
+@camera 0.6 -58.1 4.2 1.6 -59.4 0.5
+@wait 30
+@shot farm-oak-closed-wall
+fill -4 -60 -13 21 -50 7 air
+kill @e[type=item]
+time set 4000
+gamemode creative @a
+item replace entity @a weapon.mainhand with double_gates:oak_double_fence_gate
+summon item 2 -59.9 2.5 {Item:{id:"double_gates:oak_double_fence_gate",count:1},PickupDelay:32767s,NoGravity:0b}
+summon item 3.2 -59.9 2.5 {Item:{id:"minecraft:oak_fence_gate",count:1},PickupDelay:32767s}
+@hud on
+@camera 2 -58.38 5 2 -59.2 0
+@wait 30
+@shot fence-item
+@view front
+@wait 20
+@shot fence-item-seen-by-others
+@view first
+fill -4 -60 -13 21 -50 7 air
+kill @e[type=item]
+time set 4000
+gamemode creative @a
+item replace entity @a weapon.mainhand with double_gates:oak_double_farm_gate
+summon item 2 -59.9 2.5 {Item:{id:"double_gates:oak_double_farm_gate",count:1},PickupDelay:32767s,NoGravity:0b}
+summon item 3.2 -59.9 2.5 {Item:{id:"minecraft:oak_fence_gate",count:1},PickupDelay:32767s}
+@hud on
+@camera 2 -58.38 5 2 -59.2 0
+@wait 30
+@shot farm-item
+@view front
+@wait 20
+@shot farm-item-seen-by-others
+@view first
+fill -4 -60 -13 21 -50 7 air
+kill @e[type=item]
+time set 4000
+@search double
+@wait 20
+@shot inventory

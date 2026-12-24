@@ -1,0 +1,5 @@
+{
+  "values": {
+    "minecraft:nether_wastes": { "limit": 10, "group_size": 4, "chance": 0.5 }
+  }
+}

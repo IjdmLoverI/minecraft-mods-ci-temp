@@ -1,0 +1,125 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.20.2'
+}
+
+version = mod_version
+group = mod_group_id
+base.archivesName = "${mod_id}-fabric-${minecraft_version}"
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+sourceSets {
+    gametest {
+        compileClasspath += main.output + main.compileClasspath
+        runtimeClasspath += main.output + main.runtimeClasspath
+    }
+    camera {
+        compileClasspath += main.compileClasspath
+        runtimeClasspath += main.runtimeClasspath
+    }
+}
+
+configurations {
+    joinServer
+    joinServerMods
+}
+
+dependencies {
+    // The game is not obfuscated, so nothing is remapped.
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    // Only for a real test server: the launcher that fabricmc.net offers for servers, and the Fabric API jar that players use.
+    joinServer "net.fabricmc:fabric-installer:${installer_version}:server"
+    joinServerMods("net.fabricmc.fabric-api:fabric-api:${fabric_api_version}") { transitive = false }
+}
+
+loom {
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+        // Two separate mods that only exist in the test runs, never packed into the jar.
+        "${mod_id}_tests" {
+            sourceSet sourceSets.gametest
+        }
+        "${mod_id}_camera" {
+            sourceSet sourceSets.camera
+        }
+    }
+
+    runs {
+        // The tests, on a server without a window.
+        gameTestServer {
+            server()
+            source sourceSets.gametest
+            runDir 'run/gametest'
+            property 'fabric-api.gametest'
+            // -Pmode=tests|stories|sweep|...  see src/gametest
+            property 'fmf.mode', providers.gradleProperty('mode').getOrElse('tests')
+            property 'fmf.experimental', providers.gradleProperty('experimental').getOrElse('false')
+            property 'fmf.probe', providers.gradleProperty('probe').getOrElse('true')
+            property 'fmf.break', providers.gradleProperty('break').getOrElse('')
+            property 'fmf.only', providers.gradleProperty('only').getOrElse('')
+            property 'fmf.switches', providers.gradleProperty('switches').getOrElse('')
+            property 'fmf.out', project.file('build/minecart').absolutePath
+            vmArg '-Xmx1500m'
+        }
+
+        // A client that joins the server from prepareJoinServer. See tools/client.
+        joinClient {
+            client()
+            source sourceSets.camera
+            runDir 'run/join-client'
+            vmArg '-Xmx1800M'
+            programArgs '--width', '1280', '--height', '720', '--username', 'Dev', '--quickPlayMultiplayer', '127.0.0.1:25733'
+        }
+    }
+}
+
+// -PclientFix=true: the client of runJoinClient has the fix.
+if (providers.gradleProperty('clientFix').getOrElse('false') == 'true') {
+    sourceSets.camera.runtimeClasspath += sourceSets.main.output
+}
+
+// A server that only has jars in its mods folder, nothing of this project's classes. See tools/client and tools/server.
+tasks.register('prepareJoinServer', Copy) {
+    into 'run/join-server'
+    from(configurations.joinServer) { rename { 'fabric-server-launch.jar' } }
+    from('tools/server/install.properties') { expand(loader: loader_version, minecraft: minecraft_version) }
+    from(tasks.named('jar')) { into 'mods' }
+    from(configurations.joinServerMods) { into 'mods' }
+}
+
+// What a client needs to start in tools/client/run.sh.
+tasks.register('joinClasses') {
+    dependsOn 'classes', 'cameraClasses', 'prepareJoinServer'
+}
+
+// Every test run starts with a new world.
+tasks.register('deleteTestWorld', Delete) {
+    delete 'run/gametest/world'
+}
+tasks.matching { it.name == 'runGameTestServer' }.configureEach { dependsOn 'deleteTestWorld' }
+
+processResources {
+    var version = mod_version
+    // -Pvanilla: a test run without the fix, to record how the unmodified game behaves.
+    var vanilla = providers.gradleProperty('vanilla').present
+    inputs.property 'version', version
+    inputs.property 'vanilla', vanilla
+    filesMatching('fabric.mod.json') {
+        expand version: version
+        if (vanilla) {
+            filter { line -> line.contains('mixins') ? '' : line }
+        }
+    }
+}
+
+tasks.named('jar', Jar) {
+    from 'LICENSE'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

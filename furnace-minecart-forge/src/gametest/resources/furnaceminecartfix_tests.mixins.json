@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "io.github.ijdmloveri.furnaceminecartfix.test.mixin",
+  "plugin": "io.github.ijdmloveri.furnaceminecartfix.test.mixin.Plugin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": ["AbstractMinecartMixin", "OldMinecartBehaviorMixin", "GameTestServerMixin", "FuelAccessor", "SecondMoveMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

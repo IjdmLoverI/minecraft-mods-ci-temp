@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "furnaceminecartfix_tests",
+  "version": "0",
+  "name": "Furnace Minecart Fix tests",
+  "license": "MIT",
+  "entrypoints": {
+    "main": ["io.github.ijdmloveri.furnaceminecartfix.test.MinecartGameTests"]
+  },
+  "mixins": ["furnaceminecartfix_tests.mixins.json"]
+}

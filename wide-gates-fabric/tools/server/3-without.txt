@@ -1,0 +1,3 @@
+@sleep 3
+want the gates are gone | if block 6 -60 5 air
+want the fence is still there | if block 14 -60 5 oak_fence

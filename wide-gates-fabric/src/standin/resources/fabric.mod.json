@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "double_gates_standin",
+  "version": "0",
+  "name": "Stand-in player for the test of the Double Gates",
+  "license": "MIT",
+  "entrypoints": {
+    "main": ["io.github.ijdmloveri.doublegates.standin.StandInFabric"]
+  }
+}

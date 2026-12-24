@@ -1,0 +1,92 @@
+{
+  "values": {
+    "double_gates:acacia_double_farm_gate": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "double_gates:acacia_double_fence_gate": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "double_gates:bamboo_double_farm_gate": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "double_gates:bamboo_double_fence_gate": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "double_gates:birch_double_farm_gate": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "double_gates:birch_double_fence_gate": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "double_gates:cherry_double_farm_gate": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "double_gates:cherry_double_fence_gate": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "double_gates:dark_oak_double_farm_gate": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "double_gates:dark_oak_double_fence_gate": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "double_gates:jungle_double_farm_gate": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "double_gates:jungle_double_fence_gate": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "double_gates:mangrove_double_farm_gate": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "double_gates:mangrove_double_fence_gate": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "double_gates:oak_double_farm_gate": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "double_gates:oak_double_fence_gate": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "double_gates:pale_oak_double_farm_gate": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "double_gates:pale_oak_double_fence_gate": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "double_gates:poplar_double_farm_gate": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "double_gates:poplar_double_fence_gate": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "double_gates:spruce_double_farm_gate": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "double_gates:spruce_double_fence_gate": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    }
+  }
+}

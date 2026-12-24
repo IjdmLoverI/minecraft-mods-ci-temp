@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "double_gates:cherry_double_fence_gate",
+            "state": {
+              "part": "left"
+            }
+          },
+          "name": "double_gates:cherry_double_fence_gate"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "double_gates:blocks/cherry_double_fence_gate"
+}

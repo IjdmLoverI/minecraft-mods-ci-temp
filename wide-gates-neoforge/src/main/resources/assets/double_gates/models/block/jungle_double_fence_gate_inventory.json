@@ -1,0 +1,7 @@
+{
+  "parent": "double_gates:block/template_double_fence_gate_inventory",
+  "textures": {
+    "particle": "minecraft:block/jungle_planks",
+    "texture": "minecraft:block/jungle_planks"
+  }
+}

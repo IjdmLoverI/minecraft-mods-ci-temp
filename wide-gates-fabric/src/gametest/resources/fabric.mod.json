@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "double_gates_tests",
+  "version": "0",
+  "name": "Double Gates tests",
+  "license": "MIT",
+  "entrypoints": {
+    "fabric-gametest": [
+      "io.github.ijdmloveri.doublegates.test.PlacingTests",
+      "io.github.ijdmloveri.doublegates.test.BreakingTests",
+      "io.github.ijdmloveri.doublegates.test.OpeningTests",
+      "io.github.ijdmloveri.doublegates.test.WorldTests",
+      "io.github.ijdmloveri.doublegates.test.OldWorldTests",
+      "io.github.ijdmloveri.doublegates.test.DataTests"
+    ]
+  },
+  "mixins": ["double_gates_tests.mixins.json"],
+  "depends": { "double_gates": "*" }
+}

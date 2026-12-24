@@ -1,0 +1,10 @@
+kill @e[type=furnace_minecart]
+kill @e[type=minecart]
+kill @e[type=chest_minecart]
+kill @e[type=hopper_minecart]
+kill @e[type=item]
+tp @a 24 -53 38 facing 24 -58 24
+summon furnace_minecart 8.5 -59.9375 24.5 {Fuel:3600s,PushX:2d,PushZ:0d}
+summon minecart 7.5 -59.9375 24.5
+summon chest_minecart 6.5 -59.9375 24.5
+summon hopper_minecart 5.5 -59.9375 24.5

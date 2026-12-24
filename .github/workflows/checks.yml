@@ -1,0 +1,54 @@
+name: checks
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.read.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: read
+        run: echo "jobs=$(jq -c '[.[] | select(.on != false)]' ci/jobs.json)" >> "$GITHUB_OUTPUT"
+  check:
+    needs: plan
+    name: ${{ matrix.job.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: run
+        working-directory: ${{ matrix.job.dir }}
+        env:
+          CMD: ${{ matrix.job.run }}
+        run: |
+          chmod +x gradlew
+          set -o pipefail
+          bash -eo pipefail -c "$CMD" 2>&1 | tee "$RUNNER_TEMP/output.log"
+      - name: short result
+        if: always()
+        run: grep -aE 'required tests|BUILD (SUCC|FAIL)|server exit|failed at|error:|: NO' "$RUNNER_TEMP/output.log" | tail -40 >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.job.name }}
+          retention-days: 3
+          path: |
+            ${{ runner.temp }}/output.log
+            ${{ matrix.job.dir }}/build/libs/*.jar
+            ${{ matrix.job.dir }}/run/server/*.log
+            ${{ matrix.job.dir }}/run/**/census*.txt
+            ${{ matrix.job.dir }}/run/**/census*.csv
+            ${{ matrix.job.dir }}/build/minecart/*.csv

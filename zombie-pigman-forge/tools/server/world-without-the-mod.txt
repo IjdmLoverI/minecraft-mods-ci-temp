@@ -1,0 +1,11 @@
+probe mods
+wait for report 1 done
+probe join creative
+wait for report 2 done
+probe count 600
+wait for report 3 done
+execute in minecraft:the_nether run data get block 8 100 8 Items
+data get entity probe Inventory
+probe leave
+wait for report 4 done
+save-all flush

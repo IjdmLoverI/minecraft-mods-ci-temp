@@ -1,0 +1,7 @@
+{
+  "parent": "double_gates:block/template_double_farm_gate_right_inwards",
+  "textures": {
+    "particle": "minecraft:block/spruce_planks",
+    "texture": "minecraft:block/spruce_planks"
+  }
+}

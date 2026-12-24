@@ -1,0 +1,221 @@
+// The game with Forge in it, for compiling and for runs. Needs minecraft_version and forge_version in gradle.properties.
+//
+// ForgeGradle 7 gets it by decompiling the whole game and compiling it again, which needs more than 4 GB of free memory. This does what the
+// Forge installer does instead: it joins the client and the server of the game and applies the binary patches that Forge ships in its
+// "userdev" file, with Forge's own tools. It takes about a minute, and the classes are the ones players have.
+//
+//   compileOnly configurations.forgeGame                      compile against the game, Forge and all libraries
+//   forgeRun('gameTestServer', 'server_gametest', files(jars of mods)) { jvmArguments.add '-Xmx1500m' }      makes the task runGameTestServer
+import groovy.json.JsonSlurper
+import java.util.jar.Attributes
+import java.util.jar.JarFile
+import java.util.jar.JarOutputStream
+import java.util.jar.Manifest
+import java.util.zip.ZipEntry
+import javax.inject.Inject
+
+def forge = "${minecraft_version}-${forge_version}"
+// The sha1 of the version file, from https://piston-meta.mojang.com/mc/game/version_manifest_v2.json.
+def versionFile = ['26.3': '8a56e718e635b6285e362744be29149f3402cc6c'][minecraft_version]
+
+repositories {
+    exclusiveContent {
+        forRepositories(['objects': 'https://piston-data.mojang.com/v1/objects/', 'packages': 'https://piston-meta.mojang.com/v1/packages/'].collect { part, address ->
+            ivy {
+                name = "Minecraft ${part}"
+                url = address
+                patternLayout { artifact '[revision]/[module].[ext]' }
+                metadataSources { artifact() }
+            }
+        } as ArtifactRepository[])
+        filter { includeGroup 'minecraft.files' }
+    }
+    maven {
+        name = 'Forge'
+        url = 'https://maven.minecraftforge.net/'
+        metadataSources { mavenPom(); artifact() }
+    }
+    maven {
+        name = 'MinecraftLibraries'
+        url = 'https://libraries.minecraft.net/'
+        metadataSources { mavenPom(); artifact() }
+    }
+    mavenCentral()
+}
+
+configurations {
+    // Single files that are only used here.
+    ['gameVersion', 'gameClient', 'gameServer', 'forgeUserdev', 'forgeUniversal', 'toolExtract', 'toolMerge', 'toolPatch', 'toolAccess'].each { n ->
+        register(n) { transitive = false }
+    }
+    forgeGame
+}
+
+dependencies {
+    gameVersion "minecraft.files:${minecraft_version}:${versionFile}@json"
+    forgeUserdev "net.minecraftforge:forge:${forge}:userdev"
+    forgeUniversal "net.minecraftforge:forge:${forge}:universal"
+    toolExtract 'net.minecraftforge:installertools:1.3.2:fatjar'
+    toolMerge 'net.minecraftforge:mergetool:1.2.5:fatjar'
+    toolPatch 'net.minecraftforge:binarypatcher:1.3.4:fatjar'
+    toolAccess 'net.minecraftforge:accesstransformers:8.2.17:fatjar'
+}
+
+def gameInfo = new JsonSlurper().parse(configurations.gameVersion.singleFile, 'UTF-8')
+def forgeInfo = new JsonSlurper().parse(zipTree(configurations.forgeUserdev.singleFile).matching { include 'config.json' }.singleFile, 'UTF-8')
+def system = System.getProperty('os.name').toLowerCase()
+def os = system.contains('win') ? 'windows' : system.contains('mac') ? 'osx' : 'linux'
+
+@CacheableTask
+abstract class PatchGame extends DefaultTask {
+    @InputFile @PathSensitive(PathSensitivity.NONE) abstract RegularFileProperty getClient()
+    @InputFile @PathSensitive(PathSensitivity.NONE) abstract RegularFileProperty getServer()
+    @InputFile @PathSensitive(PathSensitivity.NONE) abstract RegularFileProperty getUserdev()
+    @InputFile @PathSensitive(PathSensitivity.NONE) abstract RegularFileProperty getUniversal()
+    @InputFile @PathSensitive(PathSensitivity.NONE) abstract RegularFileProperty getExtractTool()
+    @InputFile @PathSensitive(PathSensitivity.NONE) abstract RegularFileProperty getMergeTool()
+    @InputFile @PathSensitive(PathSensitivity.NONE) abstract RegularFileProperty getPatchTool()
+    @InputFile @PathSensitive(PathSensitivity.NONE) abstract RegularFileProperty getAccessTool()
+    @Input abstract Property<String> getMinecraft()
+    @Nested abstract Property<JavaLauncher> getLauncher()
+    /** The patched classes of the game and all of Forge. */
+    @OutputFile abstract RegularFileProperty getGame()
+    /** Everything of the game that is not a class. */
+    @OutputFile abstract RegularFileProperty getExtra()
+    @Inject abstract ExecOperations getExec()
+
+    void tool(RegularFileProperty jar, Object... arguments) {
+        def log = new ByteArrayOutputStream()
+        def result = exec.exec {
+            commandLine([launcher.get().executablePath.asFile.path, '-Xmx1G', '-jar', jar.get().asFile.path] + arguments.collect { it.toString() })
+            standardOutput = log
+            errorOutput = log
+            ignoreExitValue = true
+        }
+        if (result.exitValue != 0) {
+            throw new GradleException("${jar.get().asFile.name} failed:\n${log.toString().readLines().takeRight(40).join('\n')}")
+        }
+    }
+
+    static void copyEntries(File from, JarOutputStream to, Set<String> done, Closure<Boolean> wanted) {
+        new JarFile(from).withCloseable { jar ->
+            jar.entries().each { entry ->
+                if (!entry.directory && !(entry.name ==~ /META-INF\/([^\/]+\.(SF|RSA|DSA|EC)|MANIFEST\.MF)/) && wanted(entry.name) && done.add(entry.name)) {
+                    def copy = new ZipEntry(entry.name)
+                    copy.time = 315619200000L
+                    to.putNextEntry(copy)
+                    jar.getInputStream(entry).withCloseable { it.transferTo(to) }
+                    to.closeEntry()
+                }
+            }
+        }
+    }
+
+    @TaskAction
+    void patch() {
+        def work = temporaryDir
+        work.listFiles().each { it.delete() }
+        def at = { String name -> new File(work, name) }
+        new JarFile(userdev.get().asFile).withCloseable { jar ->
+            at('joined.lzma').bytes = jar.getInputStream(jar.getEntry('joined.lzma')).bytes
+            at('access.cfg').bytes = jar.getInputStream(jar.getEntry('ats/accesstransformer.cfg')).bytes
+        }
+        tool(extractTool, '--task', 'bundler_extract', '--input', server.get().asFile, '--output', at('server.jar'), '--jar-only')
+        tool(mergeTool, '--client', client.get().asFile, '--server', at('server.jar'), '--ann', minecraft.get(), '--output', at('joined.jar'), '--inject', 'false', '--keep-data')
+        tool(patchTool, '--clean', at('joined.jar'), '--output', at('patched.jar'), '--apply', at('joined.lzma'), '--unpatched')
+        tool(accessTool, '--inJar', at('patched.jar'), '--outJar', at('access.jar'), '--atFile', at('access.cfg'))
+
+        // Forge reads its version from the manifest. The checksums in it belong to the signature.
+        def manifest = new JarFile(universal.get().asFile).withCloseable { it.manifest }
+        manifest.entries.values().each { it.keySet().removeIf { key -> key.toString().endsWith('-Digest') } }
+        manifest.entries.values().removeIf { it.isEmpty() }
+        new JarOutputStream(game.get().asFile.newOutputStream(), manifest).withCloseable { out ->
+            def done = new HashSet<String>()
+            PatchGame.copyEntries(at('access.jar'), out, done) { it.endsWith('.class') }
+            PatchGame.copyEntries(universal.get().asFile, out, done) { true }
+        }
+        def plain = new Manifest()
+        plain.mainAttributes.put(Attributes.Name.MANIFEST_VERSION, '1.0')
+        new JarOutputStream(extra.get().asFile.newOutputStream(), plain).withCloseable { out ->
+            PatchGame.copyEntries(at('joined.jar'), out, new HashSet<String>()) { !it.endsWith('.class') }
+        }
+        work.listFiles().each { it.delete() }
+    }
+}
+
+dependencies {
+    gameClient "minecraft.files:client:${gameInfo.downloads.client.sha1}@jar"
+    gameServer "minecraft.files:server:${gameInfo.downloads.server.sha1}@jar"
+}
+
+def patchGame = tasks.register('patchGame', PatchGame) {
+    description = 'Applies the patches of Forge to the game.'
+    def file = { String name -> layout.file(configurations.named(name).map { it.singleFile }) }
+    client = file('gameClient')
+    server = file('gameServer')
+    userdev = file('forgeUserdev')
+    universal = file('forgeUniversal')
+    extractTool = file('toolExtract')
+    mergeTool = file('toolMerge')
+    patchTool = file('toolPatch')
+    accessTool = file('toolAccess')
+    minecraft = minecraft_version
+    launcher = javaToolchains.launcherFor(java.toolchain)
+    // Forge looks for these two names on the class path.
+    game = layout.projectDirectory.file(".gradle/forge/forge-${forge}.jar")
+    extra = layout.projectDirectory.file(".gradle/forge/client-extra-${minecraft_version}.jar")
+}
+
+dependencies {
+    forgeGame files(patchGame.flatMap { it.game }, patchGame.flatMap { it.extra })
+    gameInfo.libraries.findAll { l -> l.rules == null || l.rules.any { it.action == 'allow' && (it.os == null || it.os.name == os) } }.each { l ->
+        forgeGame(l.name) { transitive = false }
+    }
+    (forgeInfo.libraries + ['com.google.code.findbugs:jsr305:3.0.2', 'org.jetbrains:annotations:24.0.1']).each { l ->
+        forgeGame(l) { transitive = false }
+    }
+}
+
+/** Writes the command line of a run into a file: java @<file>, started in the folder of the run. */
+abstract class WriteRun extends DefaultTask {
+    @Classpath abstract ConfigurableFileCollection getClasspath()
+    @Input abstract Property<String> getTarget()
+    @Input abstract ListProperty<String> getJvmArguments()
+    @Input abstract ListProperty<String> getArguments()
+    @OutputFile abstract RegularFileProperty getFile()
+
+    @TaskAction
+    void write() {
+        // Forge looks for the last \ in the class path on Windows, so the paths stay as they are.
+        def quoted = { String s -> '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"' }
+        def lines = ['-Djava.net.preferIPv6Addresses=system', '-XX:+UseCompactObjectHeaders', '-XX:StackShadowPages=32'] + jvmArguments.get()
+        lines += ['-cp', classpath.files.collect { it.path }.join(File.pathSeparator), 'net.minecraftforge.bootstrap.ForgeBootstrap']
+        lines += ['--gameDir', '.', '--launchTarget', "forge_userdev_${target.get()}".toString()] + arguments.get()
+        file.get().asFile.text = lines.collect(quoted).join('\n') + '\n'
+    }
+}
+
+/**
+ * Two tasks: "write<Name>" writes build/runs/<name>.args, "run<Name>" also starts it, in the folder run/<name>. The target is client, server,
+ * server_gametest or data. Mods are found on the class path by their META-INF/mods.toml, which has to be in the same place as their classes, so
+ * pass finished jars; a mods folder in the folder of the run works too.
+ */
+ext.forgeRun = { String name, String target, FileCollection mods, Closure settings = {} ->
+    def write = tasks.register("write${name.capitalize()}", WriteRun) {
+        it.target = target
+        classpath.from(configurations.forgeGame, mods)
+        file = layout.buildDirectory.file("runs/${name}.args")
+    }
+    write.configure(settings)
+    def java = javaToolchains.launcherFor(project.java.toolchain).map { it.executablePath.asFile.path }
+    def dir = file("run/${name}")
+    tasks.register("run${name.capitalize()}", Exec) {
+        group = 'forge'
+        dependsOn write
+        workingDir = dir
+        standardInput = System.in
+        executable = java.get()
+        args "@${write.get().file.get().asFile.path}"
+        doFirst { dir.mkdirs() }
+    }
+}

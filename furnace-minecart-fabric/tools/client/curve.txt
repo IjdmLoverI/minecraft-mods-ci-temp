@@ -1,0 +1,5 @@
+tp @a 27 -53 15 facing 18 -60 4
+summon furnace_minecart 8.5 -59.9375 8.5 {Fuel:3600s,PushX:2d,PushZ:0d}
+summon minecart 7.5 -59.9375 8.5
+summon chest_minecart 6.5 -59.9375 8.5
+summon hopper_minecart 5.5 -59.9375 8.5

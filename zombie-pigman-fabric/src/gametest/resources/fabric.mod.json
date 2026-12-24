@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "classicpigman_tests",
+  "version": "0",
+  "name": "Classic Zombie Pigman tests",
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "io.github.ijdmloveri.classicpigman.PigmanGameTests",
+      "io.github.ijdmloveri.classicpigman.SpawnCensus"
+    ]
+  },
+  "mixins": ["classicpigman_tests.mixins.json"],
+  "depends": { "classicpigman": "*" }
+}

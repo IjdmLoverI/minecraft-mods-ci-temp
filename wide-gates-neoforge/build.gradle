@@ -1,0 +1,125 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+
+version = mod_version
+group = mod_group_id
+base.archivesName = "${jar_name}-neoforge-${minecraft_version}"
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+// src/main, src/gametest and src/standin are shared with the Fabric version, see tools/sync.sh. src/neoforge* is only for NeoForge.
+sourceSets {
+    main {
+        java.srcDir 'src/neoforge/java'
+        resources.srcDir 'src/neoforge/resources'
+    }
+    // The game tests. They run together with the mod, but are not packed into the jar.
+    gametest {
+        java.srcDir 'src/neoforge_tests/java'
+        resources.srcDir 'src/neoforge_tests/resources'
+        compileClasspath += main.output + main.compileClasspath
+        runtimeClasspath += main.output + main.runtimeClasspath
+    }
+    // A player for the test with a real server, see tools/server. Not packed either.
+    standin {
+        java.srcDir 'src/neoforge_standin/java'
+        compileClasspath += main.output + main.compileClasspath
+        runtimeClasspath += main.output + main.runtimeClasspath
+    }
+    // Empty on purpose: the server of tools/server gets the mod only as a finished jar.
+    bare
+}
+
+neoForge {
+    enable {
+        version = project.neo_version
+        // Decompiling the game needs several GB of free memory and is not needed to build the mod.
+        disableRecompilation = true
+    }
+
+    addModdingDependenciesTo(sourceSets.gametest)
+    addModdingDependenciesTo(sourceSets.standin)
+    addModdingDependenciesTo(sourceSets.bare)
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+        "${mod_id}_tests" {
+            sourceSet(sourceSets.gametest)
+        }
+    }
+
+    runs {
+        // Runs all game tests on a server without a window, then stops. -PonlyTests=*:*redstone* runs some of them.
+        gameTestServer {
+            type = "gameTestServer"
+            gameDirectory = project.file('run/gametest')
+            systemProperty 'neoforge.enabledGameTestNamespaces', "${mod_id}_tests"
+            if (project.hasProperty('onlyTests')) {
+                programArguments.addAll '--tests', project.property('onlyTests').toString()
+            }
+            jvmArgument '-Xmx1500m'
+        }
+
+        // A server that only has the finished jars in its mods folder. See tools/server/check.sh.
+        server {
+            server()
+            programArgument '--nogui'
+            gameDirectory = project.file('run/server')
+            sourceSet = sourceSets.bare
+            loadedMods = []
+            jvmArgument '-Xmx1500m'
+        }
+
+        configureEach {
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+}
+
+// Every test run starts with a new world.
+tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+    var world = file('run/gametest')
+    doFirst { world.deleteDir(); world.mkdirs() }
+}
+
+// So that tools/server/check.sh can type commands into the console.
+tasks.matching { it.name == 'runServer' }.configureEach { standardInput = System.in }
+
+// Fills the values of gradle.properties into neoforge.mods.toml.
+var values = ['minecraft_version_range', 'neo_version', 'mod_id', 'mod_name', 'mod_version', 'mod_license', 'mod_authors', 'mod_credits', 'mod_url',
+              'mod_description'].collectEntries { [it, project.property(it).toString()] }
+[main: 'neoforge', gametest: 'neoforge_tests', standin: 'neoforge_standin'].each { set, folder ->
+    var metadata = tasks.register("generate${set.capitalize()}Metadata", ProcessResources) {
+        inputs.properties values
+        expand values
+        from "src/${folder}/templates"
+        into "build/generated/sources/${set}Metadata"
+    }
+    sourceSets[set].resources.srcDir metadata
+    neoForge.ideSyncTask metadata
+}
+
+tasks.named('jar', Jar) {
+    from('.') { include 'LICENSE*' }
+}
+
+tasks.register('standinJar', Jar) {
+    from sourceSets.standin.output
+    archiveFileName = 'standin.jar'
+    destinationDirectory = file('build/standin')
+}
+// Everything that tools/server/check.sh needs to start the game without Gradle: the finished jars in run/server/mods, all classes, and
+// the files in build/moddev that say how to start Java.
+tasks.register('prepareRuns', Sync) {
+    dependsOn 'createLaunchScripts', 'classes', 'gametestClasses'
+    into 'run/server/mods'
+    from tasks.named('jar'), tasks.named('standinJar')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "double_gates:block/template_double_farm_gate_left",
+  "textures": {
+    "particle": "minecraft:block/cherry_planks",
+    "texture": "minecraft:block/cherry_planks"
+  }
+}

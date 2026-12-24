@@ -1,0 +1,62 @@
+tick freeze
+gamerule minecraft:spawn_mobs false
+forceload add 0 -112 32 31
+forceload add 32 8 111 31
+fill 0 199 8 20 199 8 stone
+fill 20 199 7 20 199 -100 stone
+fill 0 200 8 19 200 8 rail[shape=east_west]
+fill 20 200 7 20 200 -100 rail[shape=north_south]
+setblock 20 200 8 rail[shape=north_west]
+fill 0 199 24 19 199 24 stone
+fill 0 200 24 19 200 24 rail[shape=east_west]
+setblock 20 199 24 stone
+setblock 21 200 24 stone
+setblock 22 201 24 stone
+setblock 23 202 24 stone
+setblock 24 203 24 stone
+setblock 25 204 24 stone
+setblock 26 205 24 stone
+setblock 27 206 24 stone
+setblock 28 207 24 stone
+setblock 29 208 24 stone
+setblock 30 209 24 stone
+fill 30 209 24 110 209 24 stone
+setblock 20 200 24 rail[shape=ascending_east]
+setblock 21 201 24 rail[shape=ascending_east]
+setblock 22 202 24 rail[shape=ascending_east]
+setblock 23 203 24 rail[shape=ascending_east]
+setblock 24 204 24 rail[shape=ascending_east]
+setblock 25 205 24 rail[shape=ascending_east]
+setblock 26 206 24 rail[shape=ascending_east]
+setblock 27 207 24 rail[shape=ascending_east]
+setblock 28 208 24 rail[shape=ascending_east]
+setblock 29 209 24 rail[shape=ascending_east]
+fill 30 210 24 110 210 24 rail[shape=east_west]
+summon furnace_minecart 10.5 200.0625 8.5 {Tags:["t","c0"],Fuel:3600s,PushX:2d,PushZ:0d}
+summon minecart 9.5 200.0625 8.5 {Tags:["t","c1"]}
+summon chest_minecart 8.5 200.0625 8.5 {Tags:["t","c2"]}
+summon hopper_minecart 7.5 200.0625 8.5 {Tags:["t","c3"]}
+summon furnace_minecart 10.5 200.0625 24.5 {Tags:["t","s0"],Fuel:3600s,PushX:2d,PushZ:0d}
+summon minecart 9.5 200.0625 24.5 {Tags:["t","s1"]}
+summon chest_minecart 8.5 200.0625 24.5 {Tags:["t","s2"]}
+summon hopper_minecart 7.5 200.0625 24.5 {Tags:["t","s3"]}
+@sleep 3
+tick step 58
+@sleep 6
+data get entity @e[tag=c0,limit=1] Pos
+data get entity @e[tag=c1,limit=1] Pos
+data get entity @e[tag=c2,limit=1] Pos
+data get entity @e[tag=c3,limit=1] Pos
+data get entity @e[tag=c1,limit=1] fabric:attachments
+data get entity @e[tag=c2,limit=1] fabric:attachments
+data get entity @e[tag=c3,limit=1] fabric:attachments
+data get entity @e[tag=s0,limit=1] Pos
+data get entity @e[tag=s1,limit=1] Pos
+data get entity @e[tag=s2,limit=1] Pos
+data get entity @e[tag=s3,limit=1] Pos
+data get entity @e[tag=s1,limit=1] fabric:attachments
+data get entity @e[tag=s2,limit=1] fabric:attachments
+data get entity @e[tag=s3,limit=1] fabric:attachments
+execute if entity @e[tag=t]
+save-all flush
+@sleep 3

@@ -1,0 +1,16 @@
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}_tests"
+version="0"
+displayName="${mod_name} tests"
+
+[[mixins]]
+config="${mod_id}_tests.mixins.json"
+
+[[dependencies.${mod_id}_tests]]
+modId="${mod_id}"
+type="required"
+versionRange="*"
+ordering="AFTER"
+side="BOTH"

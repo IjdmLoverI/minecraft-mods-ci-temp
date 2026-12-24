@@ -1,0 +1,46 @@
+probe mods
+wait for report 1 done
+forceload add 0 0
+execute positioned 8 0 8 positioned over motion_blocking run summon classicpigman:zombie_pigman ~ ~ ~
+data get entity @e[type=classicpigman:zombie_pigman,limit=1] equipment.mainhand
+data get entity @e[type=classicpigman:zombie_pigman,limit=1] Health
+attribute @e[type=classicpigman:zombie_pigman,limit=1] minecraft:attack_damage get
+execute if entity @e[type=#minecraft:undead,name="Zombie Pigman"]
+execute positioned 8 200 8 run loot spawn ~ ~ ~ kill @e[type=classicpigman:zombie_pigman,limit=1]
+kill @e[type=classicpigman:zombie_pigman]
+probe join creative
+wait for report 2 done
+# lets the chunks load
+probe count 600
+wait for report 3 done
+probe count 4800
+wait for report 4 done
+say spawn_monsters off
+gamerule spawn_monsters false
+execute in minecraft:the_nether run kill @e[type=!player]
+probe count 1200
+wait for report 5 done
+gamerule spawn_monsters true
+say data pack: more pigmen
+! cp -r tools/server/packs/more-pigmen run/probeServer/world/datapacks/
+reload
+datapack enable "file/more-pigmen"
+execute in minecraft:the_nether run kill @e[type=!player]
+probe count 2400
+wait for report 6 done
+say data pack: no pigmen
+datapack disable "file/more-pigmen"
+! cp -r tools/server/packs/no-pigmen run/probeServer/world/datapacks/
+reload
+datapack enable "file/no-pigmen"
+execute in minecraft:the_nether run kill @e[type=!player]
+probe count 2400
+wait for report 7 done
+datapack disable "file/no-pigmen"
+say back to normal, then peaceful
+execute in minecraft:the_nether run kill @e[type=!player]
+probe count 2400
+wait for report 8 done
+difficulty peaceful
+probe count 200
+wait for report 9 done

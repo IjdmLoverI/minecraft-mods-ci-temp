@@ -1,0 +1,14 @@
+lang:en_us
+renderDistance:8
+simulationDistance:5
+guiScale:3
+fov:0.0
+maxFps:30
+enableVsync:false
+pauseOnLostFocus:false
+onboardAccessibility:false
+tutorialStep:none
+skipMultiplayerWarning:true
+joinedFirstServer:true
+narrator:0
+soundCategory_master:0.0

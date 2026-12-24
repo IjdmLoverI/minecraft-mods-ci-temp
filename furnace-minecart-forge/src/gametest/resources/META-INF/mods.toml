@@ -1,0 +1,8 @@
+modLoader="javafml"
+loaderVersion="*"
+license="MIT"
+
+[[mods]]
+modId="furnaceminecartfix_tests"
+version="0"
+displayName="Tests of Furnace Minecart Fix"

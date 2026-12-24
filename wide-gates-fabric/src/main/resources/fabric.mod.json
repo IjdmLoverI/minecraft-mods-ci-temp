@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "double_gates",
+  "version": "${version}",
+  "name": "Double Gates (unofficial 26.3 port)",
+  "description": "Double fence gates and double farm gates for every wood of the game. An unofficial port of Double Gates 1.1.0 by DooieTruus to Minecraft 26.3, not made or checked by the original author.",
+  "authors": ["DooieTruus"],
+  "contributors": ["nightsxund (26.3 port)"],
+  "contact": {
+    "homepage": "https://www.curseforge.com/minecraft/mc-mods/double-fence-gates"
+  },
+  "license": "CC-BY-NC-SA-4.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["io.github.ijdmloveri.doublegates.fabric.DoubleGatesFabric"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": ">=0.170.0"
+  }
+}

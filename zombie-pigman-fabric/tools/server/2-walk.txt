@@ -1,0 +1,29 @@
+forceload add 0 0
+probe join creative
+wait for report 1 done
+probe count 2400
+wait for report 2 done
+say away
+probe walk 1500
+wait for report 3 done
+probe count 4800
+wait for report 4 done
+say back again
+probe walk -1500
+wait for report 5 done
+probe count 4800
+wait for report 6 done
+say things for the next steps
+execute in minecraft:the_nether run forceload add 0 0
+execute in minecraft:the_nether run setblock 8 100 8 minecraft:chest
+execute in minecraft:the_nether run item replace block 8 100 8 container.0 with classicpigman:zombie_pigman_spawn_egg 16
+execute in minecraft:the_nether run item replace block 8 100 8 container.1 with minecraft:diamond 5
+give probe classicpigman:zombie_pigman_spawn_egg 7
+give probe minecraft:emerald 3
+execute in minecraft:the_nether run summon classicpigman:zombie_pigman 8 102 8 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b}
+execute positioned 8 0 8 positioned over motion_blocking run summon classicpigman:zombie_pigman ~ ~ ~ {PersistenceRequired:1b}
+execute positioned 8 0 8 positioned over motion_blocking run setblock ~3 ~ ~ minecraft:spawner{SpawnData:{entity:{id:"classicpigman:zombie_pigman"}}}
+execute if entity @e[type=classicpigman:zombie_pigman]
+data get entity probe Inventory
+probe leave
+wait for report 7 done

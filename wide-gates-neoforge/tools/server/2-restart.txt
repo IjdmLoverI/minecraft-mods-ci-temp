@@ -1,0 +1,17 @@
+@sleep 3
+want still lowered between walls, left | if block 6 -60 5 double_gates:oak_double_fence_gate[facing=north,part=left,open=false,in_wall=true]
+want still lowered between walls, right | if block 7 -60 5 double_gates:oak_double_fence_gate[facing=north,part=right,open=false,in_wall=true]
+setblock 5 -60 5 air
+want still lowered with one wall | if block 7 -60 5 double_gates:oak_double_fence_gate[in_wall=true]
+setblock 8 -60 5 air
+want up again without walls, left | if block 6 -60 5 double_gates:oak_double_fence_gate[in_wall=false]
+want up again without walls, right | if block 7 -60 5 double_gates:oak_double_fence_gate[in_wall=false]
+want still open, left | if block 12 -60 5 double_gates:oak_double_fence_gate[open=true,facing=north,part=left]
+want still open, right | if block 13 -60 5 double_gates:oak_double_fence_gate[open=true,facing=north,part=right]
+standin click 12 -60 5
+want closed by the player, left | if block 12 -60 5 double_gates:oak_double_fence_gate[open=false]
+want closed by the player, right | if block 13 -60 5 double_gates:oak_double_fence_gate[open=false]
+want still open by power | if block 30 -60 5 double_gates:warped_double_farm_gate[open=true,powered=true]
+setblock 30 -61 6 grass_block
+want closed without power, left | if block 30 -60 5 double_gates:warped_double_farm_gate[open=false,powered=false]
+want closed without power, right | if block 30 -60 6 double_gates:warped_double_farm_gate[open=false,powered=false]

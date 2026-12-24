@@ -1,0 +1,16 @@
+tick freeze
+@sleep 1
+data get entity @e[tag=c0,limit=1] Pos
+data get entity @e[tag=c1,limit=1] Pos
+data get entity @e[tag=c2,limit=1] Pos
+data get entity @e[tag=c3,limit=1] Pos
+data get entity @e[tag=s0,limit=1] Pos
+data get entity @e[tag=s1,limit=1] Pos
+data get entity @e[tag=s2,limit=1] Pos
+data get entity @e[tag=s3,limit=1] Pos
+execute if entity @e[tag=t]
+tick step 60
+@sleep 6
+data get entity @e[tag=c0,limit=1] Pos
+data get entity @e[tag=c1,limit=1] Pos
+execute if entity @e[tag=t]

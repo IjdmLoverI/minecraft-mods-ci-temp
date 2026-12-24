@@ -1,0 +1,42 @@
+probe join creative
+wait for report 1 done
+# lets the chunks load
+probe count 600
+wait for report 2 done
+probe count 4800
+wait for report 3 done
+say spawn_monsters off
+gamerule spawn_monsters false
+execute in minecraft:the_nether run kill @e[type=!player]
+probe count 1200
+wait for report 4 done
+gamerule spawn_monsters true
+say frozen time
+tick freeze
+execute in minecraft:the_nether run kill @e[type=!player]
+probe wait 300
+wait for report 5 done
+tick unfreeze
+say data pack: more pigmen
+! cp -r ../../tools/server/packs/more-pigmen world/datapacks/
+reload
+datapack enable "file/more-pigmen"
+execute in minecraft:the_nether run kill @e[type=!player]
+probe count 2400
+wait for report 6 done
+say data pack: no pigmen
+datapack disable "file/more-pigmen"
+! cp -r ../../tools/server/packs/no-pigmen world/datapacks/
+reload
+datapack enable "file/no-pigmen"
+execute in minecraft:the_nether run kill @e[type=!player]
+probe count 2400
+wait for report 7 done
+datapack disable "file/no-pigmen"
+say back to normal, then peaceful
+execute in minecraft:the_nether run kill @e[type=!player]
+probe count 2400
+wait for report 8 done
+difficulty peaceful
+probe count 200
+wait for report 9 done

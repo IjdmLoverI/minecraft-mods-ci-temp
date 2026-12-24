@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "double_farm_gate",
+  "key": {
+    "#": "minecraft:stick",
+    "W": "minecraft:bamboo_planks"
+  },
+  "pattern": [
+    "#W#",
+    "#W#",
+    "#W#"
+  ],
+  "result": {
+    "count": 1,
+    "id": "double_gates:bamboo_double_farm_gate"
+  }
+}

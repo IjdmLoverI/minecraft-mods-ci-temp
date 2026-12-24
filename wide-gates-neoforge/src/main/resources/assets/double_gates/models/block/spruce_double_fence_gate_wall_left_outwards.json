@@ -1,0 +1,7 @@
+{
+  "parent": "double_gates:block/template_double_fence_gate_wall_left_outwards",
+  "textures": {
+    "particle": "minecraft:block/spruce_planks",
+    "texture": "minecraft:block/spruce_planks"
+  }
+}

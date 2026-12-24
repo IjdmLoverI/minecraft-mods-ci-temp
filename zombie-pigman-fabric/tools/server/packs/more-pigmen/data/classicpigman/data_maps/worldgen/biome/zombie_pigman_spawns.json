@@ -1,0 +1,6 @@
+{
+  "values": {
+    "minecraft:nether_wastes": { "limit": 25, "group_size": 4, "chance": 1.0 },
+    "minecraft:crimson_forest": { "limit": 5, "group_size": 2, "chance": 0.25 }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "furnaceminecartfix_camera",
+  "version": "0",
+  "name": "Camera for the client test",
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["io.github.ijdmloveri.furnaceminecartfix.camera.Camera"]
+  }
+}

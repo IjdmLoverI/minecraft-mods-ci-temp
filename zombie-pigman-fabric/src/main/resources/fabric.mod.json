@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "classicpigman",
+  "version": "${version}",
+  "name": "Classic Zombie Pigman",
+  "description": "Brings back the old Zombie Pigman as a new mob. It lives in the Nether next to the zombified piglins, is neutral until you hit one, and has its old drops.",
+  "authors": ["nightsxund"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["io.github.ijdmloveri.classicpigman.ClassicPigman"],
+    "client": ["io.github.ijdmloveri.classicpigman.client.ClassicPigmanClient"]
+  },
+  "accessWidener": "classicpigman.classtweaker",
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": ">=0.170.0"
+  }
+}
