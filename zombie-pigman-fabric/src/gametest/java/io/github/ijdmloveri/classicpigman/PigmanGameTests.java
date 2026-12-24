@@ -165,9 +165,9 @@ public final class PigmanGameTests implements ModInitializer {
             new Case("pigman_spawn_data", PigmanGameTests::pigmanSpawnData),
             new Case("normal_monster", PigmanGameTests::normalMonster),
             Case.alone("limits", PigmanGameTests::limits),
-            Case.wide("natural_groups", 56, PigmanGameTests::naturalGroups),
-            Case.wide("spawner_tick", 56, PigmanGameTests::spawnerTick),
-            Case.wide("no_spawns_next_door", 56, PigmanGameTests::noSpawnsNextDoor),
+            Case.wide("natural_groups", 64, PigmanGameTests::naturalGroups),
+            Case.wide("spawner_tick", 64, PigmanGameTests::spawnerTick),
+            Case.wide("no_spawns_next_door", 64, PigmanGameTests::noSpawnsNextDoor),
             new Case("spawn_data_format", PigmanGameTests::spawnDataFormat),
             Case.wide("call_reaches_35_blocks_and_is_passed_on", 80, PigmanGameTests::callRange),
             Case.alone("drop_chances", PigmanGameTests::dropChances),
@@ -980,7 +980,7 @@ public final class PigmanGameTests implements ModInitializer {
         ServerPlayer player = player(t, 0, 0);
         t.startSequence().thenWaitUntil(() -> {
             // works as soon as the chunks are loaded
-            setBiome(t, 24, 56, "nether_wastes");
+            setBiome(t, 16, 64, "nether_wastes");
             t.assertTrue(loaded(PigmanSpawns.at(t.getLevel(), middle) != null), "the platform is in the Nether Wastes");
         }).thenExecute(() -> {
             OtherMod.NATURAL_GROUPS.clear();
@@ -993,7 +993,7 @@ public final class PigmanGameTests implements ModInitializer {
             t.getLevel().getServer().setDifficulty(Difficulty.PEACEFUL, true);
             int peaceful = spawnGroups(t, middle);
             t.getLevel().getServer().setDifficulty(Difficulty.NORMAL, true);
-            setBiome(t, 24, 56, NO_PIGMEN_HERE);
+            setBiome(t, 16, 64, NO_PIGMEN_HERE);
             leave(t, player);
             LOGGER.info("[pigman] natural spawns {}, sizes of groups {}; rule {}, position {}, mob {}, cancelled {}, peaceful {}",
                     alone, HashMultiset.create(groups).entrySet(), ruleRefused, positionRefused, mobRefused, spawnCancelled, peaceful);
@@ -1027,6 +1027,10 @@ public final class PigmanGameTests implements ModInitializer {
     /** Each test leaves its platform with this biome, or the next one, a few blocks away, would get pigmen from there. */
     private static final String NO_PIGMEN_HERE = "basalt_deltas";
 
+    /**
+     * Biomes are saved in cells of 4 blocks, and the game blurs their borders at random. So the platforms are painted 8 blocks wider than they
+     * are, or in some places their edge would stay in the old biome.
+     */
     private static void setBiome(GameTestHelper t, int fromX, int toX, String biome) {
         BlockPos from = t.absolutePos(new BlockPos(fromX, 0, -16));
         BlockPos to = t.absolutePos(new BlockPos(toX, 4, 16));
@@ -1087,7 +1091,7 @@ public final class PigmanGameTests implements ModInitializer {
         ServerPlayer player = player(t, 0, 0);
         MinecraftServer server = t.getLevel().getServer();
         t.startSequence().thenWaitUntil(() -> {
-            setBiome(t, 24, 56, "nether_wastes");
+            setBiome(t, 16, 64, "nether_wastes");
             t.assertTrue(loaded(isBiome(t, 25, "nether_wastes") && isBiome(t, 55, "nether_wastes")), "the platform is in the Nether Wastes");
         }).thenIdle(5).thenExecute(() -> {
             Spawns normal = runSpawner(t, player, true, 1000, false);
@@ -1095,13 +1099,13 @@ public final class PigmanGameTests implements ModInitializer {
             server.setDifficulty(Difficulty.PEACEFUL, true);
             Spawns peaceful = runSpawner(t, player, true, 1000, false);
             server.setDifficulty(Difficulty.NORMAL, true);
-            setBiome(t, 24, 56, "end_midlands");
+            setBiome(t, 16, 64, "end_midlands");
             Spawns limitTwo = runSpawner(t, player, true, 1000, false);
-            setBiome(t, 24, 56, "the_void");
+            setBiome(t, 16, 64, "the_void");
             Spawns fullChance = runSpawner(t, player, true, 3000, true);
-            setBiome(t, 24, 56, "end_barrens");
+            setBiome(t, 16, 64, "end_barrens");
             Spawns quarterChance = runSpawner(t, player, true, 3000, true);
-            setBiome(t, 24, 56, NO_PIGMEN_HERE);
+            setBiome(t, 16, 64, NO_PIGMEN_HERE);
             leave(t, player);
             LOGGER.info("[pigman] spawner: normal {}, spawnEnemies off {}, peaceful {}, limit 2 {}, chance 1 {}, chance 0.25 {}",
                     normal, noMonsters, peaceful, limitTwo, fullChance, quarterChance);
@@ -1120,13 +1124,13 @@ public final class PigmanGameTests implements ModInitializer {
         spawnPlatform(t);
         ServerPlayer player = player(t, 0, 0);
         t.startSequence().thenWaitUntil(() -> {
-            setBiome(t, 24, 40, "nether_wastes");
-            setBiome(t, 41, 56, "end_highlands");
+            setBiome(t, 16, 40, "nether_wastes");
+            setBiome(t, 41, 64, "end_highlands");
             t.assertTrue(loaded(isBiome(t, 30, "nether_wastes") && isBiome(t, 50, "end_highlands")), "two biomes on the platform");
         }).thenExecute(() -> {
             List<String> problems = new ArrayList<>();
             for (String closed : List.of("end_highlands", "small_end_islands")) { // limit 0, chance 0
-                setBiome(t, 41, 56, closed);
+                setBiome(t, 41, 64, closed);
                 int border = 30;
                 while (!isBiome(t, border, closed)) {
                     border++;
@@ -1149,7 +1153,7 @@ public final class PigmanGameTests implements ModInitializer {
                     problems.add(closed + ": " + allowed + " allowed, " + wrong + " wrong");
                 }
             }
-            setBiome(t, 24, 56, NO_PIGMEN_HERE);
+            setBiome(t, 16, 64, NO_PIGMEN_HERE);
             leave(t, player);
             t.assertValueEqual(problems, List.of(), "spawns next to a closed biome");
         }).thenSucceed();

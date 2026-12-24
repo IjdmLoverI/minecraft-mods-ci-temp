@@ -1,7 +1,27 @@
 [
  {
-  "name": "client-all-fabric",
-  "dir": "client-check-fabric",
-  "run": "bash run.sh"
+  "name": "pigman-fabric-tests",
+  "dir": "zombie-pigman-fabric",
+  "run": "./gradlew --no-daemon build runGameTestServer"
+ },
+ {
+  "name": "pigman-fabric-20x-no_spawns_next_door",
+  "dir": "zombie-pigman-fabric",
+  "run": "./gradlew --no-daemon runGameTestServer -PonlyTests=classicpigman:no_spawns_next_door -PrepeatTests=20"
+ },
+ {
+  "name": "pigman-fabric-20x-natural_groups",
+  "dir": "zombie-pigman-fabric",
+  "run": "./gradlew --no-daemon runGameTestServer -PonlyTests=classicpigman:natural_groups -PrepeatTests=20"
+ },
+ {
+  "name": "pigman-fabric-20x-spawner_tick",
+  "dir": "zombie-pigman-fabric",
+  "run": "./gradlew --no-daemon runGameTestServer -PonlyTests=classicpigman:spawner_tick -PrepeatTests=20"
+ },
+ {
+  "name": "pigman-neoforge-tests",
+  "dir": "zombie-pigman",
+  "run": "./gradlew --no-daemon build runGameTestServer"
  }
 ]

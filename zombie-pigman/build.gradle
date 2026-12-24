@@ -1,0 +1,111 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+sourceSets {
+    // The game tests and other checks. They run together with the mod, but are not packed into the jar.
+    gametest {
+        compileClasspath += main.output + main.compileClasspath
+        runtimeClasspath += main.output + main.runtimeClasspath
+    }
+}
+
+neoForge {
+    enable {
+        version = project.neo_version
+        // Decompiling the game needs several GB of free memory and is not needed to build the mod.
+        disableRecompilation = true
+    }
+
+    addModdingDependenciesTo(sourceSets.gametest)
+
+    runs {
+        client {
+            client()
+        }
+
+        server {
+            server()
+            programArgument '--nogui'
+        }
+
+        // Runs all game tests on a server without a window, then stops.
+        // -PonlyTests=classicpigman:drop_chances -PrepeatTests=20 runs one test many times.
+        gameTestServer {
+            type = "gameTestServer"
+            if (project.hasProperty('onlyTests')) {
+                programArguments.addAll '--tests', project.property('onlyTests').toString()
+                programArguments.addAll '--repeatCount', (project.findProperty('repeatTests') ?: '1').toString()
+            }
+        }
+
+        // Counts natural spawns in a generated Nether on a dedicated server, see SpawnCensus.
+        census {
+            server()
+            programArgument '--nogui'
+            gameDirectory = project.file('run/census-' + (project.findProperty('censusName') ?: 'mod'))
+            jvmArgument '-Xmx2G'
+            systemProperty 'classicpigman.census', 'true'
+            systemProperty 'classicpigman.census.blocks', (project.findProperty('censusBlocks') ?: 'CM').toString()
+            systemProperty 'classicpigman.census.players', (project.findProperty('censusPlayers') ?: 'five').toString()
+            systemProperty 'classicpigman.census.quiet', (project.findProperty('censusQuiet') ?: '4800').toString()
+            systemProperty 'classicpigman.census.clear', (project.findProperty('censusClear') ?: '40').toString()
+        }
+
+        // Takes pictures of the mobs in a virtual screen, see tools/shots.
+        shots {
+            client()
+            gameDirectory = project.file('run/shots')
+            jvmArgument '-Xmx2500M'
+            systemProperty 'classicpigman.shots', 'true'
+            programArguments.addAll '--width', '1280', '--height', '720', '--username', 'Dev'
+        }
+
+        configureEach {
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+            sourceSet(sourceSets.gametest)
+        }
+    }
+}
+
+// Fills in the values of gradle.properties in neoforge.mods.toml.
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    var replaceProperties = [
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from "src/main/templates"
+    into "build/generated/sources/modMetadata"
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.named('jar', Jar).configure {
+    from 'LICENSE'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

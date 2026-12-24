@@ -1,0 +1,9 @@
+{
+  "values": {
+    "minecraft:the_void": { "limit": 1000, "group_size": 4, "chance": 1.0 },
+    "minecraft:end_barrens": { "limit": 1000, "group_size": 4, "chance": 0.25 },
+    "minecraft:end_midlands": { "limit": 2, "group_size": 4, "chance": 1.0 },
+    "minecraft:end_highlands": { "limit": 0, "group_size": 4, "chance": 1.0 },
+    "minecraft:small_end_islands": { "limit": 10, "group_size": 4, "chance": 0.0 }
+  }
+}
