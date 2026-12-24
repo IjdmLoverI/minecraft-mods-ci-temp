@@ -12,8 +12,14 @@ for mod in wide-gates-fabric furnace-minecart-fabric zombie-pigman-fabric; do
 done
 ls -l run/mods; [ "$(ls run/mods | wc -l)" = 3 ] || exit 1
 export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe MESA_GL_VERSION_OVERRIDE=4.5 DISPLAY=:99
-Xvfb :99 -screen 0 1280x720x24 -nolisten tcp & sleep 2
-timeout 900 ./gradlew --no-daemon runShots; code=$?
+# Xvfb must not keep the output of this script open, or a pipe behind it (tee in CI) waits forever.
+Xvfb :99 -screen 0 1280x720x24 -nolisten tcp > /dev/null 2>&1 &
+XVFB=$!
+trap 'pkill -f client-check-fabric/.gradle; kill $XVFB' EXIT
+sleep 2
+echo "[check] client starts at $(date +%T)"
+timeout 600 ./gradlew --no-daemon runShots; code=$?
+echo "[check] client ended at $(date +%T), exit $code"
 bad=0; want() { if eval "$2"; then echo "  $1: yes"; else echo "  $1: NO"; bad=1; fi; }
 LOG=run/logs/latest.log
 want "client ended by itself" "[ $code = 0 ]"

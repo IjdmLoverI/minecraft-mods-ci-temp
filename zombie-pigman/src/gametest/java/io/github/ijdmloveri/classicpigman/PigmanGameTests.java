@@ -897,7 +897,13 @@ public final class PigmanGameTests {
             List<ZombiePigman> mobs = new ArrayList<>();
             for (int i = 0; i < 5; i++) {
                 // not t.spawn(), which makes every mob persistent
-                mobs.add(ClassicPigman.ZOMBIE_PIGMAN.get().spawn(t.getLevel(), t.absolutePos(new BlockPos(0, 1, 0)), EntitySpawnReason.NATURAL));
+                ZombiePigman mob = ClassicPigman.ZOMBIE_PIGMAN.get().spawn(t.getLevel(), t.absolutePos(new BlockPos(0, 1, 0)), EntitySpawnReason.NATURAL);
+                if (mob.getVehicle() instanceof Entity chicken) {
+                    // one in 200 is a chicken jockey, and riders fill no limit
+                    mob.stopRiding();
+                    chicken.discard();
+                }
+                mobs.add(mob);
             }
             mobs.subList(0, 3).forEach(ZombiePigman::setUsesOwnLimit);
             mobs.getFirst().setPersistenceRequired();
