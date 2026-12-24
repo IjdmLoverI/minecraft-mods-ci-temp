@@ -3,9 +3,11 @@
 # virtual screen. Pictures: run/screenshots. Exit code 1 if the client does not get through or a mod is missing.
 cd "$(dirname "$0")" || exit 1
 HERE=$PWD
-# GitHub has Xvfb, but not the OpenGL libraries for it.
-command -v apt-get >/dev/null && { sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends xvfb libgl1 libgl1-mesa-dri libglx-mesa0 libegl1 \
-    libxrandr2 libxxf86vm1 libxi6 libxcursor1 libxtst6 libxinerama1 libxss1 libxkbcommon0 libx11-6 libxext6 libasound2t64 libpulse0; } > apt.log 2>&1
+# The screen of the GitHub machine has no OpenGL for the game, the one of this container has.
+if [ ! -e /.dockerenv ]; then
+    docker build -q -t client-check . || exit 1
+    exec docker run --rm --init -v "$(dirname "$HERE")":/work -w "/work/$(basename "$HERE")" client-check bash run.sh
+fi
 rm -rf run; mkdir -p run/mods; cp options.txt run/
 for mod in wide-gates-fabric furnace-minecart-fabric zombie-pigman-fabric; do
     (cd "../$mod" && chmod +x gradlew && ./gradlew --no-daemon jar) || exit 1
@@ -19,6 +21,8 @@ XVFB=$!
 trap 'pkill -f client-check-fabric/.gradle; kill $XVFB' EXIT
 sleep 2
 echo "[check] client starts at $(date +%T)"
+# Without graphics the client shows a message box and waits, there is no point in waiting with it.
+( sleep 20; until grep -qs 'Failed to create backend Vulkan' run/logs/latest.log; do sleep 3; done; echo "[check] no graphics"; pkill -f KnotClient ) &
 timeout 600 ./gradlew --no-daemon runShots; code=$?
 echo "[check] client ended at $(date +%T), exit $code"
 bad=0; want() { if eval "$2"; then echo "  $1: yes"; else echo "  $1: NO"; bad=1; fi; }
