@@ -39,7 +39,8 @@ jobs:
           bash -eo pipefail -c "$CMD" 2>&1 | tee "$RUNNER_TEMP/output.log"
       - name: short result
         if: always()
-        run: grep -aE 'required tests|BUILD (SUCC|FAIL)|server exit|failed at|error:|: NO' "$RUNNER_TEMP/output.log" | tail -40 >> "$GITHUB_STEP_SUMMARY" || true
+        run: |
+          grep -aE 'required tests|BUILD (SUCC|FAIL)|server exit|failed at|error:|: NO' "$RUNNER_TEMP/output.log" | tail -40 >> "$GITHUB_STEP_SUMMARY" || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
