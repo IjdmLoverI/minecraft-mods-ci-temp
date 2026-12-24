@@ -104,6 +104,18 @@ tasks.matching { it.name == 'runGameTestServer' }.configureEach {
     doFirst { world.deleteDir() }
 }
 
+// The settings of the census world. -PcensusSeed=4242424242 with another -PcensusName makes another world.
+tasks.matching { it.name == 'runCensus' }.configureEach {
+    var folder = file('run/census-' + (project.findProperty('censusName') ?: 'mod'))
+    var settings = ['online-mode=false', 'server-ip=127.0.0.1', 'server-port=25731', 'white-list=true', 'difficulty=normal', 'view-distance=8',
+            'simulation-distance=8', 'max-tick-time=-1', 'spawn-protection=0', 'level-seed=' + (project.findProperty('censusSeed') ?: '20260101')]
+    doFirst {
+        folder.mkdirs()
+        new File(folder, 'eula.txt').text = 'eula=true\n'
+        new File(folder, 'server.properties').text = settings.join('\n') + '\n'
+    }
+}
+
 // A server that only has jars in its mods folder, nothing of this project's classes. See tools/server.
 var probeJar = tasks.register('probeJar', Jar) {
     archiveBaseName = 'probe'

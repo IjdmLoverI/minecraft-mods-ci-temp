@@ -1,17 +1,47 @@
 [
  {
-  "name": "minecart-fabric-deadend",
-  "dir": "furnace-minecart-fabric",
-  "run": "./gradlew --no-daemon runGameTestServer -Pmode=deadend"
+  "name": "pigman-fabric-tests",
+  "dir": "zombie-pigman-fabric",
+  "run": "./gradlew --no-daemon build runGameTestServer"
  },
  {
-  "name": "minecart-fabric-starts",
-  "dir": "furnace-minecart-fabric",
-  "run": "./gradlew --no-daemon runGameTestServer -Pmode=starts"
+  "name": "pigman-fabric-server",
+  "dir": "zombie-pigman-fabric",
+  "run": "./gradlew --no-daemon prepareServer && r=0; for s in 1-spawning 2-walk 3-restart 4-without; do bash tools/server/check.sh $s || r=1; done; exit $r"
  },
  {
-  "name": "minecart-fabric-twice",
-  "dir": "furnace-minecart-fabric",
-  "run": "./gradlew --no-daemon runGameTestServer -Pmode=tests -Pbreak=twice"
+  "name": "pigman-fabric-census-seed1-without",
+  "dir": "zombie-pigman-fabric",
+  "run": "mkdir -p build; ./gradlew --no-daemon runCensus -PcensusName=seed1 -PcensusSeed=20260101 -PcensusBlocks=CCCC > build/census.log 2>&1 || echo gradle failed; grep -E 'census\\]|BUILD|went wrong|error:' build/census.log || true; python3 tools/census_summary.py build/census.log || true; if ! grep -q 'census\\] done' build/census.log; then tail -50 build/census.log; exit 1; fi"
+ },
+ {
+  "name": "pigman-fabric-census-seed1-with",
+  "dir": "zombie-pigman-fabric",
+  "run": "mkdir -p build; ./gradlew --no-daemon runCensus -PcensusName=seed1 -PcensusSeed=20260101 -PcensusBlocks=MMMM > build/census.log 2>&1 || echo gradle failed; grep -E 'census\\]|BUILD|went wrong|error:' build/census.log || true; python3 tools/census_summary.py build/census.log || true; if ! grep -q 'census\\] done' build/census.log; then tail -50 build/census.log; exit 1; fi"
+ },
+ {
+  "name": "pigman-fabric-census-seed3-without",
+  "dir": "zombie-pigman-fabric",
+  "run": "mkdir -p build; ./gradlew --no-daemon runCensus -PcensusName=seed3 -PcensusSeed=4242424242 -PcensusBlocks=CCCC > build/census.log 2>&1 || echo gradle failed; grep -E 'census\\]|BUILD|went wrong|error:' build/census.log || true; python3 tools/census_summary.py build/census.log || true; if ! grep -q 'census\\] done' build/census.log; then tail -50 build/census.log; exit 1; fi"
+ },
+ {
+  "name": "pigman-fabric-census-seed3-with",
+  "dir": "zombie-pigman-fabric",
+  "run": "mkdir -p build; ./gradlew --no-daemon runCensus -PcensusName=seed3 -PcensusSeed=4242424242 -PcensusBlocks=MMMM > build/census.log 2>&1 || echo gradle failed; grep -E 'census\\]|BUILD|went wrong|error:' build/census.log || true; python3 tools/census_summary.py build/census.log || true; if ! grep -q 'census\\] done' build/census.log; then tail -50 build/census.log; exit 1; fi"
+ },
+ {
+  "name": "pigman-fabric-broken-A",
+  "dir": "zombie-pigman-fabric",
+  "run": "mkdir -p build; python3 tools/break.py A; ./gradlew --no-daemon runGameTestServer > build/broken.log 2>&1 || true; grep -E 'required tests|BUILD|error:' build/broken.log || true; python3 tools/break.py A build/broken.log"
+ },
+ {
+  "name": "pigman-fabric-broken-B",
+  "dir": "zombie-pigman-fabric",
+  "run": "mkdir -p build; python3 tools/break.py B; ./gradlew --no-daemon runGameTestServer > build/broken.log 2>&1 || true; grep -E 'required tests|BUILD|error:' build/broken.log || true; python3 tools/break.py B build/broken.log"
+ },
+ {
+  "name": "pigman-fabric-broken-C",
+  "dir": "zombie-pigman-fabric",
+  "run": "mkdir -p build; python3 tools/break.py C; ./gradlew --no-daemon runGameTestServer > build/broken.log 2>&1 || true; grep -E 'required tests|BUILD|error:' build/broken.log || true; python3 tools/break.py C build/broken.log"
  }
 ]

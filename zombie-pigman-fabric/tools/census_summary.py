@@ -37,6 +37,9 @@ for path in sys.argv[1:]:
 C = [b for m, b in blocks if m == "C"]
 M = [b for m, b in blocks if m == "M"]
 print(f"{len(C)} control blocks, {len(M)} blocks with pigmen")
+if not C or not M:  # only one kind so far: show it alone
+    C, M = C or M, M or C
+    print("only one kind of block, shown in both columns")
 
 
 def show(values):

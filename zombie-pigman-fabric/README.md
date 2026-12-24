@@ -86,6 +86,8 @@ You can take the mod out of a world. The pigmen and spawn eggs in it are then lo
 
 Java 25 is needed. `./gradlew build` puts the jar in `build/libs`, `./gradlew runGameTestServer` runs the tests.
 
+`tools/server` checks the finished jar on a real server, `runCensus` counts natural spawns, `tools/shots` takes pictures in a container, and `tools/break.py` breaks the mod on purpose to see the tests fail.
+
 ## Licence
 
 MIT, see `LICENSE`.

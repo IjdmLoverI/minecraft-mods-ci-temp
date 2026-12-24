@@ -4,10 +4,12 @@
 # Steps, in this order: 1-spawning (rules, data packs, freeze, peaceful), 2-walk (new world; the player goes far away and
 # comes back), 3-restart (the same world), 4-without (the same world without the mod).
 # In STEP.txt "wait for TEXT" waits for a line of the log, "! COMMAND" runs a shell command. Log: run/server/STEP.log
-# JAVA_HOME has to be a JDK 25.
+# Prints what the probe saw, then yes or NO to everything that has to be true. Exit code 1 if anything is not. Needs Python 3. JAVA_HOME has to be a JDK 25, or java on the path one.
 step=$1
 cd "$(dirname "$0")/../../run/server" || exit 1
 TOOLS=../../tools/server
+JAVA=${JAVA_HOME:+$JAVA_HOME/bin/}java
+PYTHON=$(command -v python3 || command -v python)
 SEP=:; [ "$OS" = Windows_NT ] && SEP=";"
 LOG=$step.log
 mkdir -p off
@@ -32,7 +34,9 @@ waitfor() { for i in $(seq 1200); do grep -qF "$1" "$LOG" && return; sleep 0.5; 
     done < "$TOOLS/$step.txt"
     echo stop
     sleep 5
-} | "$JAVA_HOME/bin/java" -Xmx1500M -cp "fabric-server-launch.jar$SEP." net.fabricmc.installer.ServerLauncher nogui > "$LOG" 2>&1
+} | "$JAVA" -Xmx1500M -cp "fabric-server-launch.jar$SEP." net.fabricmc.installer.ServerLauncher nogui > "$LOG" 2>&1
 code=${PIPESTATUS[1]}
+grep -E '\[probe\]|System chat|\[Server\]|ERROR|WARN.*(classicpigman|[Uu]nknown|[Ss]kipping|[Ii]nvalid)' "$LOG" | grep -v 'Perflib' | cut -c1-900
+[ "$step" = 1-spawning ] || "$PYTHON" "$TOOLS/saved_mobs.py" world
 echo "$step: server exit $code"
-exit $code
+"$PYTHON" "$TOOLS/verify.py" "$step" "$LOG" && [ "$code" = 0 ]

@@ -1651,9 +1651,14 @@ public final class PigmanGameTests implements ModInitializer {
         List<Boolean> calls = new ArrayList<>();
         GameRules rules = level.getGameRules();
         boolean mobs = rules.get(GameRules.SPAWN_MOBS);
+        boolean monsters = rules.get(GameRules.SPAWN_MONSTERS);
+        Difficulty before = level.getDifficulty();
         level.customSpawners = List.of((l, spawnEnemies) -> calls.add(spawnEnemies));
         try {
             rules.set(GameRules.SPAWN_MOBS, true, server);
+            rules.set(GameRules.SPAWN_MONSTERS, true, server);
+            server.setDifficulty(Difficulty.NORMAL, true); // the game notes only here whether monsters may spawn, not after spawn_mobs
+            t.assertTrue(level.isSpawningMonsters(), "control: monsters may spawn");
             level.getChunkSource().tick(() -> true, true);
             rules.set(GameRules.SPAWN_MONSTERS, false, server);
             level.getChunkSource().tick(() -> true, true);
@@ -1669,8 +1674,9 @@ public final class PigmanGameTests implements ModInitializer {
         } finally {
             server.tickRateManager().setFrozen(false);
             server.tickRateManager().tick();
-            rules.set(GameRules.SPAWN_MONSTERS, true, server);
             rules.set(GameRules.SPAWN_MOBS, mobs, server);
+            rules.set(GameRules.SPAWN_MONSTERS, monsters, server);
+            server.setDifficulty(before, true);
             level.customSpawners = spawners;
             removeAll(t, Mob.class);
         }
