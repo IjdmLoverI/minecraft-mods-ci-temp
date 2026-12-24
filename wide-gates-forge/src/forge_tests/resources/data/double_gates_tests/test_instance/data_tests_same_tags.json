@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:function",
+  "function": "double_gates_tests:data_tests_same_tags",
+  "environment": "minecraft:default",
+  "structure": "double_gates_tests:empty",
+  "max_ticks": 100,
+  "padding": 6
+}

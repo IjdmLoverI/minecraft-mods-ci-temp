@@ -1,0 +1,30 @@
+{
+  "values": [
+    "double_gates:oak_double_fence_gate",
+    "double_gates:spruce_double_fence_gate",
+    "double_gates:birch_double_fence_gate",
+    "double_gates:jungle_double_fence_gate",
+    "double_gates:acacia_double_fence_gate",
+    "double_gates:dark_oak_double_fence_gate",
+    "double_gates:pale_oak_double_fence_gate",
+    "double_gates:mangrove_double_fence_gate",
+    "double_gates:cherry_double_fence_gate",
+    "double_gates:poplar_double_fence_gate",
+    "double_gates:bamboo_double_fence_gate",
+    "double_gates:crimson_double_fence_gate",
+    "double_gates:warped_double_fence_gate",
+    "double_gates:oak_double_farm_gate",
+    "double_gates:spruce_double_farm_gate",
+    "double_gates:birch_double_farm_gate",
+    "double_gates:jungle_double_farm_gate",
+    "double_gates:acacia_double_farm_gate",
+    "double_gates:dark_oak_double_farm_gate",
+    "double_gates:pale_oak_double_farm_gate",
+    "double_gates:mangrove_double_farm_gate",
+    "double_gates:cherry_double_farm_gate",
+    "double_gates:poplar_double_farm_gate",
+    "double_gates:bamboo_double_farm_gate",
+    "double_gates:crimson_double_farm_gate",
+    "double_gates:warped_double_farm_gate"
+  ]
+}

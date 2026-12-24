@@ -1,0 +1,37 @@
+forceload add 0 0 47 47
+op somebody
+setworldspawn 200 -60 200
+gamerule minecraft:advance_time false
+@sleep 3
+setblock 5 -60 5 cobblestone_wall
+setblock 8 -60 5 cobblestone_wall
+setblock 6 -60 5 double_gates:oak_double_fence_gate[facing=north,part=left]
+setblock 7 -60 5 double_gates:oak_double_fence_gate[facing=north,part=right]
+want both halves by command, lowered between walls, left | if block 6 -60 5 double_gates:oak_double_fence_gate[facing=north,part=left,open=false,in_wall=true]
+want both halves by command, lowered between walls, right | if block 7 -60 5 double_gates:oak_double_fence_gate[facing=north,part=right,open=false,in_wall=true]
+setblock 14 -60 5 oak_fence
+standin place 12 -60 5
+want the player's gate ends at the fence, left | if block 12 -60 5 double_gates:oak_double_fence_gate[facing=north,part=left,open=false]
+want the player's gate ends at the fence, right | if block 13 -60 5 double_gates:oak_double_fence_gate[facing=north,part=right,open=false]
+want the fence reaches for it | if block 14 -60 5 oak_fence[west=true]
+standin click 13 -60 5
+want opened by the player, left | if block 12 -60 5 double_gates:oak_double_fence_gate[open=true,open_state=outwards]
+want opened by the player, right | if block 13 -60 5 double_gates:oak_double_fence_gate[open=true,open_state=outwards]
+standin place 20 -60 5
+standin break 21 -60 5
+@sleep 2
+want one item of the broken gate | if entity @e[type=item,x=20,y=-61,z=4,dx=2,dy=3,dz=2,limit=1]
+want no more than one item | unless entity @e[type=item,x=20,y=-61,z=4,dx=2,dy=3,dz=2,limit=1,nbt={Item:{count:2}}]
+want no half is left, left | if block 20 -60 5 air
+want no half is left, right | if block 21 -60 5 air
+setblock 30 -60 5 double_gates:warped_double_farm_gate[facing=east,part=left]
+setblock 30 -60 6 double_gates:warped_double_farm_gate[facing=east,part=right]
+setblock 30 -61 6 redstone_block
+want opened by power, left | if block 30 -60 5 double_gates:warped_double_farm_gate[open=true,open_state=outwards,powered=true]
+want opened by power, right | if block 30 -60 6 double_gates:warped_double_farm_gate[open=true,open_state=outwards,powered=true]
+setworldspawn 57 -60 21
+@sleep 1
+standin place 40 -60 21
+want not into the spawn protection, clicked half | if block 40 -60 21 double_gates:oak_double_fence_gate[part=left,facing=south]
+want not into the spawn protection, other half | if block 39 -60 21 double_gates:oak_double_fence_gate[part=right,facing=south]
+want not into the spawn protection, protected block | if block 41 -60 21 air

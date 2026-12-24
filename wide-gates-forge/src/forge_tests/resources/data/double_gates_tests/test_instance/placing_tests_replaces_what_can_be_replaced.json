@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:function",
+  "function": "double_gates_tests:placing_tests_replaces_what_can_be_replaced",
+  "environment": "minecraft:default",
+  "structure": "double_gates_tests:empty",
+  "max_ticks": 100,
+  "padding": 6
+}

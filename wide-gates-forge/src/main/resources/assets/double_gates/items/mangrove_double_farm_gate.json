@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "double_gates:block/mangrove_double_farm_gate_inventory"
+  }
+}

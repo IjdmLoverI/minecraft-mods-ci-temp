@@ -261,6 +261,13 @@ public final class DataTests {
         return "assets/" + name.getNamespace() + "/" + folder + "/" + name.getPath() + ending;
     }
 
+    private static boolean resource(String path) {
+        return DoubleGates.class.getClassLoader().getResource(path) != null;
+    }
+
+    /** The server of some loaders has no pictures of the game. The models are the same files as in the Fabric version, whose tests see them. */
+    private static final boolean GAME_TEXTURES = resource("assets/minecraft/textures/block/stone.png");
+
     /** Follows the parents, collects the textures, and looks whether every face has one that exists. */
     private static void model(Rig rig, String id, boolean lowered) {
         Map<String, String> textures = new java.util.HashMap<>();
@@ -288,7 +295,7 @@ public final class DataTests {
                 texture = textures.get(texture.substring(1));
             }
             rig.ok(texture != null && !texture.startsWith("#"), id + " has a face without a texture");
-            rig.ok(DoubleGates.class.getClassLoader().getResource(path(texture, "textures", ".png")) != null, "missing texture " + texture + " in " + id);
+            rig.ok(!GAME_TEXTURES || resource(path(texture, "textures", ".png")), "missing texture " + texture + " in " + id);
             rig.ok(texture.startsWith("minecraft:"), "not a texture of the game: " + texture);
         }
     }

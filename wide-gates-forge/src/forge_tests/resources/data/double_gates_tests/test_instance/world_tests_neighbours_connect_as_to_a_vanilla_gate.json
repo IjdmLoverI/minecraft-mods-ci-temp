@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:function",
+  "function": "double_gates_tests:world_tests_neighbours_connect_as_to_a_vanilla_gate",
+  "environment": "minecraft:default",
+  "structure": "double_gates_tests:empty",
+  "max_ticks": 100,
+  "padding": 6
+}

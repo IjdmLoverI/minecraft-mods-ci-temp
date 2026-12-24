@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:function",
+  "function": "double_gates_tests:world_tests_mob_stops_at_a_closed_vanilla_gate",
+  "environment": "minecraft:default",
+  "structure": "double_gates_tests:empty",
+  "max_ticks": 6000,
+  "padding": 6
+}

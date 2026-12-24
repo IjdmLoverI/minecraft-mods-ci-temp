@@ -1,0 +1,15 @@
+modLoader="javafml"
+loaderVersion="[66,)"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}_tests"
+version="0"
+displayName="${mod_name} tests"
+
+[[dependencies.${mod_id}_tests]]
+modId="${mod_id}"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"

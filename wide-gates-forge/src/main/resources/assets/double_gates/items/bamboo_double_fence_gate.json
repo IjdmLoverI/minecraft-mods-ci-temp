@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "double_gates:block/bamboo_double_fence_gate_inventory"
+  }
+}

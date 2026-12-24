@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:function",
+  "function": "double_gates_tests:old_world_tests_old_structures",
+  "environment": "minecraft:default",
+  "structure": "double_gates_tests:empty",
+  "max_ticks": 200,
+  "padding": 6
+}

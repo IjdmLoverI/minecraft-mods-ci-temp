@@ -21,6 +21,12 @@ configurations {
     gametestCompileOnly.extendsFrom forgeGame
 }
 
+dependencies {
+    // Forge ships MixinExtras, but inside another jar, where the compiler does not look. The version is the one of Forge.
+    compileOnly 'io.github.llamalad7:mixinextras-common:0.5.4'
+    gametestCompileOnly 'io.github.llamalad7:mixinextras-common:0.5.4'
+}
+
 // -Pvanilla: a test run without the fix, to record how the unmodified game behaves.
 var vanilla = providers.gradleProperty('vanilla').present
 

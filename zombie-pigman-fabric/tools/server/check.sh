@@ -9,7 +9,8 @@ step=$1
 cd "$(dirname "$0")/../../run/server" || exit 1
 TOOLS=../../tools/server
 JAVA=${JAVA_HOME:+$JAVA_HOME/bin/}java
-PYTHON=$(command -v python3 || command -v python)
+# On Windows python3 can be a stub that only opens the shop.
+for PYTHON in python3 python; do "$PYTHON" -c "" 2>/dev/null && break; done
 SEP=:; [ "$OS" = Windows_NT ] && SEP=";"
 LOG=$step.log
 mkdir -p off

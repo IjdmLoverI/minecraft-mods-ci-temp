@@ -1,0 +1,96 @@
+plugins {
+    id 'java-library'
+}
+
+version = mod_version
+group = mod_group_id
+base.archivesName = "${jar_name}-forge-${minecraft_version}"
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+apply from: 'gradle/forge.gradle'
+
+// src/main, src/gametest and src/standin are shared with the Fabric version, see tools/sync.sh. src/forge* is only for Forge.
+sourceSets {
+    main {
+        java.srcDir 'src/forge/java'
+    }
+    // The game tests. A separate mod that only exists in the test runs, never packed into the jar.
+    gametest {
+        java.srcDir 'src/forge_tests/java'
+        resources.srcDir 'src/forge_tests/resources'
+        compileClasspath += main.output
+    }
+    // A player for the test with a real server, see tools/server. Not packed either.
+    standin {
+        java.srcDir 'src/forge_standin/java'
+        compileClasspath += main.output
+    }
+}
+
+configurations {
+    compileOnly.extendsFrom forgeGame
+    gametestCompileOnly.extendsFrom forgeGame
+    standinCompileOnly.extendsFrom forgeGame
+}
+
+// Fills the values of gradle.properties into mods.toml.
+var values = ['minecraft_version_range', 'forge_version', 'minecraft_version', 'mod_id', 'mod_name', 'mod_version', 'mod_license', 'mod_authors', 'mod_credits',
+              'mod_url', 'mod_description'].collectEntries { [it, project.property(it).toString()] }
+[main: 'forge', gametest: 'forge_tests', standin: 'forge_standin'].each { set, folder ->
+    var metadata = tasks.register("generate${set.capitalize()}Metadata", ProcessResources) {
+        inputs.properties values
+        expand values
+        from "src/${folder}/templates"
+        into "build/generated/sources/${set}Metadata"
+    }
+    sourceSets[set].resources.srcDir metadata
+}
+
+tasks.named('jar', Jar) {
+    from('.') { include 'LICENSE*' }
+}
+
+var gametestJar = tasks.register('gametestJar', Jar) {
+    archiveBaseName = "${mod_id}-tests"
+    destinationDirectory = layout.buildDirectory.dir('gametest')
+    from sourceSets.gametest.output
+    manifest.attributes 'MixinConfigs': "${mod_id}_tests.mixins.json"
+}
+
+var standinJar = tasks.register('standinJar', Jar) {
+    from sourceSets.standin.output
+    archiveFileName = 'standin.jar'
+    destinationDirectory = layout.buildDirectory.dir('standin')
+}
+
+// Runs all game tests on a server without a window, then stops. -PonlyTests=*:*redstone* runs some of them.
+// They use the finished jar, not the classes of this project.
+forgeRun('gameTestServer', 'server_gametest', files(tasks.named('jar'), gametestJar)) {
+    jvmArguments.add '-Xmx1500m'
+    // The common tags of Forge leave out the fence gates of pale oak and poplar.
+    jvmArguments.add '-Ddouble_gates.skipCommonTags=true'
+    if (project.hasProperty('onlyTests')) {
+        arguments.addAll '--tests', project.property('onlyTests').toString()
+    }
+}
+// Every time in a new world.
+tasks.named('runGameTestServer') {
+    var folder = file('run/gameTestServer')
+    doFirst { folder.deleteDir(); folder.mkdirs() }
+}
+
+// An ordinary server that only has the finished jars in its mods folder. tools/server/check.sh starts it without Gradle.
+forgeRun('server', 'server', files()) {
+    jvmArguments.add '-Xmx1500m'
+    arguments.add 'nogui'
+}
+tasks.register('prepareServer', Sync) {
+    dependsOn 'writeServer'
+    into 'run/server/mods'
+    from tasks.named('jar'), standinJar
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

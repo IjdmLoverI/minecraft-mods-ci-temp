@@ -1,0 +1,7 @@
+{
+  "parent": "double_gates:block/template_double_farm_gate_right_outwards",
+  "textures": {
+    "particle": "minecraft:block/acacia_planks",
+    "texture": "minecraft:block/acacia_planks"
+  }
+}

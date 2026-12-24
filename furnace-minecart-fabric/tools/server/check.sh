@@ -7,7 +7,8 @@
 cd "$(dirname "$0")/../../run/join-server" || exit 1
 TOOLS=../../tools/server
 FIX=$(ls mods off 2>/dev/null | grep furnaceminecartfix | head -1)
-PYTHON=$(command -v python3 || command -v python)
+# On Windows python3 can be a stub that only opens the shop.
+for PYTHON in python3 python; do "$PYTHON" -c "" 2>/dev/null && break; done
 bad=0
 [ -n "$FIX" ] || { echo "the mod is not in mods"; exit 1; }
 SEP=:; [ "$OS" = Windows_NT ] && SEP=";"

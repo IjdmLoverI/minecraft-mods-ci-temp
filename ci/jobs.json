@@ -1,7 +1,32 @@
 [
  {
-  "name": "client-all-fabric",
-  "dir": "client-check-fabric",
-  "run": "bash run.sh"
+  "name": "minecart-forge-tests",
+  "dir": "furnace-minecart-forge",
+  "run": "./gradlew --no-daemon build runGameTestServer -Pmode=tests"
+ },
+ {
+  "name": "minecart-forge-stories",
+  "dir": "furnace-minecart-forge",
+  "run": "./gradlew --no-daemon runGameTestServer -Pmode=stories"
+ },
+ {
+  "name": "minecart-forge-compare",
+  "dir": "furnace-minecart-forge",
+  "run": "./gradlew --no-daemon runGameTestServer -Pmode=compare"
+ },
+ {
+  "name": "pigman-forge-tests",
+  "dir": "zombie-pigman-forge",
+  "run": "./gradlew --no-daemon build runGameTestServer"
+ },
+ {
+  "name": "gates-neoforge-tests",
+  "dir": "wide-gates-neoforge",
+  "run": "./gradlew --no-daemon build runGameTestServer"
+ },
+ {
+  "name": "gates-forge-tests",
+  "dir": "wide-gates-forge",
+  "run": "./gradlew --no-daemon build runGameTestServer"
  }
 ]

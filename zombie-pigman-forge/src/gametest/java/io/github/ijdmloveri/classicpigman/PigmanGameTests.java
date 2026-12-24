@@ -173,9 +173,9 @@ public final class PigmanGameTests {
             new Case("pigman_spawn_data", PigmanGameTests::pigmanSpawnData),
             new Case("normal_monster", PigmanGameTests::normalMonster),
             Case.alone("limits", PigmanGameTests::limits),
-            Case.wide("natural_groups", 56, PigmanGameTests::naturalGroups),
-            Case.wide("spawner_tick", 56, PigmanGameTests::spawnerTick),
-            Case.wide("no_spawns_next_door", 56, PigmanGameTests::noSpawnsNextDoor),
+            Case.wide("natural_groups", 64, PigmanGameTests::naturalGroups),
+            Case.wide("spawner_tick", 64, PigmanGameTests::spawnerTick),
+            Case.wide("no_spawns_next_door", 64, PigmanGameTests::noSpawnsNextDoor),
             new Case("spawn_data_format", PigmanGameTests::spawnDataFormat),
             Case.wide("call_reaches_35_blocks_and_is_passed_on", 80, PigmanGameTests::callRange),
             Case.alone("drop_chances", PigmanGameTests::dropChances),
@@ -953,7 +953,13 @@ public final class PigmanGameTests {
             List<ZombiePigman> mobs = new ArrayList<>();
             for (int i = 0; i < 5; i++) {
                 // not t.spawn(), which makes every mob persistent
-                mobs.add(ClassicPigman.ZOMBIE_PIGMAN.get().spawn(t.getLevel(), t.absolutePos(new BlockPos(0, 1, 0)), EntitySpawnReason.NATURAL));
+                ZombiePigman mob = ClassicPigman.ZOMBIE_PIGMAN.get().spawn(t.getLevel(), t.absolutePos(new BlockPos(0, 1, 0)), EntitySpawnReason.NATURAL);
+                if (mob.getVehicle() instanceof Entity chicken) {
+                    // one in 200 is a chicken jockey, and riders fill no limit
+                    mob.stopRiding();
+                    chicken.discard();
+                }
+                mobs.add(mob);
             }
             mobs.subList(0, 3).forEach(ZombiePigman::setUsesOwnLimit);
             mobs.getFirst().setPersistenceRequired();
@@ -1015,7 +1021,7 @@ public final class PigmanGameTests {
         ServerPlayer player = player(t, 0, 0);
         t.startSequence().thenWaitUntil(() -> {
             // works as soon as the chunks are loaded
-            setBiome(t, 24, 56, "nether_wastes");
+            setBiome(t, 16, 64, "nether_wastes");
             t.assertTrue(loaded(PigmanSpawns.at(t.getLevel(), middle) != null), "the platform is in the Nether Wastes");
         }).thenExecute(() -> {
             NATURAL_GROUPS.clear();
@@ -1045,7 +1051,7 @@ public final class PigmanGameTests {
             t.getLevel().getServer().setDifficulty(Difficulty.PEACEFUL, true);
             int peaceful = spawnGroups(t, middle);
             t.getLevel().getServer().setDifficulty(Difficulty.NORMAL, true);
-            setBiome(t, 24, 56, NO_PIGMEN_HERE);
+            setBiome(t, 16, 64, NO_PIGMEN_HERE);
             leave(t, player);
             LOGGER.info("[pigman] natural spawns {}, sizes of groups {}; list {}, rule {}, position {}, cancelled {}, peaceful {}",
                     alone, HashMultiset.create(groups).entrySet(), removedFromList, ruleRefused, positionRefused, spawnCancelled, peaceful);
@@ -1079,6 +1085,10 @@ public final class PigmanGameTests {
     /** Each test leaves its platform with this biome, or the next one, a few blocks away, would get pigmen from there. */
     private static final String NO_PIGMEN_HERE = "basalt_deltas";
 
+    /**
+     * Biomes are saved in cells of 4 blocks, and the game blurs their borders at random. So the platforms are painted 8 blocks wider than they
+     * are, or in some places their edge would stay in the old biome.
+     */
     private static void setBiome(GameTestHelper t, int fromX, int toX, String biome) {
         BlockPos from = t.absolutePos(new BlockPos(fromX, 0, -16));
         BlockPos to = t.absolutePos(new BlockPos(toX, 4, 16));
@@ -1143,7 +1153,7 @@ public final class PigmanGameTests {
         ServerPlayer player = player(t, 0, 0);
         MinecraftServer server = t.getLevel().getServer();
         t.startSequence().thenWaitUntil(() -> {
-            setBiome(t, 24, 56, "nether_wastes");
+            setBiome(t, 16, 64, "nether_wastes");
             t.assertTrue(loaded(isBiome(t, 25, "nether_wastes") && isBiome(t, 55, "nether_wastes")), "the platform is in the Nether Wastes");
         }).thenIdle(5).thenExecute(() -> {
             Spawns normal = runSpawner(t, player, true, 1000, false);
@@ -1151,13 +1161,13 @@ public final class PigmanGameTests {
             server.setDifficulty(Difficulty.PEACEFUL, true);
             Spawns peaceful = runSpawner(t, player, true, 1000, false);
             server.setDifficulty(Difficulty.NORMAL, true);
-            setBiome(t, 24, 56, "end_midlands");
+            setBiome(t, 16, 64, "end_midlands");
             Spawns limitTwo = runSpawner(t, player, true, 1000, false);
-            setBiome(t, 24, 56, "the_void");
+            setBiome(t, 16, 64, "the_void");
             Spawns fullChance = runSpawner(t, player, true, 3000, true);
-            setBiome(t, 24, 56, "end_barrens");
+            setBiome(t, 16, 64, "end_barrens");
             Spawns quarterChance = runSpawner(t, player, true, 3000, true);
-            setBiome(t, 24, 56, NO_PIGMEN_HERE);
+            setBiome(t, 16, 64, NO_PIGMEN_HERE);
             leave(t, player);
             LOGGER.info("[pigman] spawner: normal {}, spawnEnemies off {}, peaceful {}, limit 2 {}, chance 1 {}, chance 0.25 {}",
                     normal, noMonsters, peaceful, limitTwo, fullChance, quarterChance);
@@ -1176,13 +1186,13 @@ public final class PigmanGameTests {
         spawnPlatform(t);
         ServerPlayer player = player(t, 0, 0);
         t.startSequence().thenWaitUntil(() -> {
-            setBiome(t, 24, 40, "nether_wastes");
-            setBiome(t, 41, 56, "end_highlands");
+            setBiome(t, 16, 40, "nether_wastes");
+            setBiome(t, 41, 64, "end_highlands");
             t.assertTrue(loaded(isBiome(t, 30, "nether_wastes") && isBiome(t, 50, "end_highlands")), "two biomes on the platform");
         }).thenExecute(() -> {
             List<String> problems = new ArrayList<>();
             for (String closed : List.of("end_highlands", "small_end_islands")) { // limit 0, chance 0
-                setBiome(t, 41, 56, closed);
+                setBiome(t, 41, 64, closed);
                 int border = 30;
                 while (!isBiome(t, border, closed)) {
                     border++;
@@ -1205,7 +1215,7 @@ public final class PigmanGameTests {
                     problems.add(closed + ": " + allowed + " allowed, " + wrong + " wrong");
                 }
             }
-            setBiome(t, 24, 56, NO_PIGMEN_HERE);
+            setBiome(t, 16, 64, NO_PIGMEN_HERE);
             leave(t, player);
             t.assertValueEqual(problems, List.of(), "spawns next to a closed biome");
         }).thenSucceed();
@@ -1739,22 +1749,32 @@ public final class PigmanGameTests {
         List<Boolean> calls = new ArrayList<>();
         GameRules rules = level.getGameRules();
         boolean mobs = rules.get(GameRules.SPAWN_MOBS);
+        boolean monsters = rules.get(GameRules.SPAWN_MONSTERS);
+        Difficulty before = level.getDifficulty();
         level.customSpawners = List.of((l, spawnEnemies) -> calls.add(spawnEnemies));
         try {
             rules.set(GameRules.SPAWN_MOBS, true, server);
+            rules.set(GameRules.SPAWN_MONSTERS, true, server);
+            server.setDifficulty(Difficulty.NORMAL, true); // the game notes only here whether monsters may spawn, not after spawn_mobs
+            t.assertTrue(level.isSpawningMonsters(), "control: monsters may spawn");
             level.getChunkSource().tick(() -> true, true);
             rules.set(GameRules.SPAWN_MONSTERS, false, server);
             level.getChunkSource().tick(() -> true, true);
             rules.set(GameRules.SPAWN_MONSTERS, true, server);
             server.tickRateManager().setFrozen(true);
+            server.tickRateManager().tick(); // only now the game stops
+            t.assertFalse(server.tickRateManager().runsNormally(), "control: time is frozen");
             level.getChunkSource().tick(() -> true, true);
             server.tickRateManager().setFrozen(false);
+            server.tickRateManager().tick();
             rules.set(GameRules.SPAWN_MOBS, false, server);
             level.getChunkSource().tick(() -> true, true);
         } finally {
             server.tickRateManager().setFrozen(false);
-            rules.set(GameRules.SPAWN_MONSTERS, true, server);
+            server.tickRateManager().tick();
             rules.set(GameRules.SPAWN_MOBS, mobs, server);
+            rules.set(GameRules.SPAWN_MONSTERS, monsters, server);
+            server.setDifficulty(before, true);
             level.customSpawners = spawners;
             removeAll(t, Mob.class);
         }

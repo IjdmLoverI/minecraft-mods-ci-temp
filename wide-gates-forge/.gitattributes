@@ -1,0 +1,6 @@
+# The same bytes everywhere, so that the source archive builds exactly the released jar.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.gz binary
+*.nbt binary

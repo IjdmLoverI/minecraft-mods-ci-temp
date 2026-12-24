@@ -1,0 +1,20 @@
+Double Gates (unofficial 26.3 port)
+
+This is an adaptation of the mod "Double Gates", also called "Double Fence & Farm Gates", version 1.1.0 for Minecraft 1.21.x, by DooieTruus
+(Dooietruus on CurseForge): https://www.curseforge.com/minecraft/mc-mods/double-fence-gates
+
+The original is offered there under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International. (The file of the original names
+CC0 1.0 instead. This port keeps to the stricter one.)
+
+Port to Minecraft 26.3 and changes by nightsxund, 2026. The changes: new code for Minecraft 26.3, the defects listed in docs/port.md repaired,
+recipes for pale oak and gates of poplar added. The original author has not made, checked or approved this port.
+
+This port as a whole is licensed under
+
+    Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+
+    Summary:    https://creativecommons.org/licenses/by-nc-sa/4.0/
+    Legal code: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+You may share and adapt it for noncommercial purposes if you name the original author and this port, link to the licence, say what you changed, and
+use the same licence for your version. It comes as it is, without any warranty.
