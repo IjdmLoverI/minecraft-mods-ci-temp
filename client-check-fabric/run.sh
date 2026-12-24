@@ -3,7 +3,8 @@
 # virtual screen. Pictures: run/screenshots. Exit code 1 if the client does not get through or a mod is missing.
 cd "$(dirname "$0")" || exit 1
 HERE=$PWD
-command -v Xvfb >/dev/null || { sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends xvfb libgl1 libgl1-mesa-dri libglx-mesa0 libegl1 \
+# GitHub has Xvfb, but not the OpenGL libraries for it.
+command -v apt-get >/dev/null && { sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends xvfb libgl1 libgl1-mesa-dri libglx-mesa0 libegl1 \
     libxrandr2 libxxf86vm1 libxi6 libxcursor1 libxtst6 libxinerama1 libxss1 libxkbcommon0 libx11-6 libxext6 libasound2t64 libpulse0; } > apt.log 2>&1
 rm -rf run; mkdir -p run/mods; cp options.txt run/
 for mod in wide-gates-fabric furnace-minecart-fabric zombie-pigman-fabric; do

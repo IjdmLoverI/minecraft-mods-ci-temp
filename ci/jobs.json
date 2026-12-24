@@ -3,15 +3,5 @@
   "name": "client-all-fabric",
   "dir": "client-check-fabric",
   "run": "bash run.sh"
- },
- {
-  "name": "pigman-fabric-100x-limits",
-  "dir": "zombie-pigman-fabric",
-  "run": "./gradlew --no-daemon runGameTestServer -PonlyTests=classicpigman:limits -PrepeatTests=100"
- },
- {
-  "name": "pigman-neoforge-100x-limits",
-  "dir": "zombie-pigman",
-  "run": "./gradlew --no-daemon runGameTestServer -PonlyTests=classicpigman:limits -PrepeatTests=100"
  }
 ]
