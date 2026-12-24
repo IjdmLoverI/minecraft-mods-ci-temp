@@ -1,0 +1,26 @@
+#!/bin/bash
+# Builds the three mods beside this folder, puts the finished jars into the mods folder of a real client, and lets it play scenes.txt on a
+# virtual screen. Pictures: run/screenshots. Exit code 1 if the client does not get through or a mod is missing.
+cd "$(dirname "$0")" || exit 1
+HERE=$PWD
+command -v Xvfb >/dev/null || { sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends xvfb libgl1 libgl1-mesa-dri libglx-mesa0 libegl1 \
+    libxrandr2 libxxf86vm1 libxi6 libxcursor1 libxtst6 libxinerama1 libxss1 libxkbcommon0 libx11-6 libxext6 libasound2t64 libpulse0; } > apt.log 2>&1
+rm -rf run; mkdir -p run/mods; cp options.txt run/
+for mod in wide-gates-fabric furnace-minecart-fabric zombie-pigman-fabric; do
+    (cd "../$mod" && chmod +x gradlew && ./gradlew --no-daemon jar) || exit 1
+    cp $(ls ../$mod/build/libs/*.jar | grep -v 'sources\|standin\|probe') run/mods/
+done
+ls -l run/mods; [ "$(ls run/mods | wc -l)" = 3 ] || exit 1
+export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe MESA_GL_VERSION_OVERRIDE=4.5 DISPLAY=:99
+Xvfb :99 -screen 0 1280x720x24 -nolisten tcp & sleep 2
+timeout 900 ./gradlew --no-daemon runShots; code=$?
+bad=0; want() { if eval "$2"; then echo "  $1: yes"; else echo "  $1: NO"; bad=1; fi; }
+LOG=run/logs/latest.log
+want "client ended by itself" "[ $code = 0 ]"
+for id in double_gates furnaceminecartfix classicpigman; do want "$id is loaded" "grep -q '^\s*- $id ' $LOG"; done
+want "every picture is there" "[ \$(ls run/screenshots/*.png | wc -l) = $(grep -c '^shot' scenes.txt) ]"
+want "two pigmen, one of them a baby" "grep -A3 'pigmen: 2 wanted' $LOG | grep -q 'Count: 2'"
+want "no command failed" "! grep 'System chat' $LOG | grep -E 'Unknown|Incorrect|Expected|Invalid|Could not set|HERE'"
+want "no error with a name of our mods" "! grep -E 'ERROR|Exception' $LOG | grep -E 'double_gates|doublegates|furnaceminecartfix|classicpigman'"
+mkdir -p run/server; cp $LOG run/server/client.log
+exit $bad

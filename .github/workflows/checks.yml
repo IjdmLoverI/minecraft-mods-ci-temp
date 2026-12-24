@@ -53,3 +53,4 @@ jobs:
             ${{ matrix.job.dir }}/run/**/census*.txt
             ${{ matrix.job.dir }}/run/**/census*.csv
             ${{ matrix.job.dir }}/build/minecart/*.csv
+            ${{ matrix.job.dir }}/run/screenshots/*.png

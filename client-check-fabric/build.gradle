@@ -1,0 +1,10 @@
+// Starts a real client with the finished jars of all three mods in its mods folder, plays scenes.txt and saves pictures. See run.sh.
+plugins { id 'net.fabricmc.fabric-loom' version '1.20.2' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+dependencies {
+    minecraft 'com.mojang:minecraft:26.3'
+    implementation 'net.fabricmc:fabric-loader:0.20.1'
+    implementation 'net.fabricmc.fabric-api:fabric-api:0.170.0+26.3'
+}
+loom.runs { shots { client(); runDir 'run'; vmArg '-Xmx2000M'; programArgs '--width', '1280', '--height', '720', '--username', 'Dev' } }
+tasks.withType(JavaCompile).configureEach { options.release = 25; options.encoding = 'UTF-8' }
