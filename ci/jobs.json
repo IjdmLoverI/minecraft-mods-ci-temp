@@ -1,47 +1,27 @@
 [
  {
-  "name": "minecart-forge-tests",
-  "dir": "furnace-minecart-forge",
-  "run": "./gradlew --no-daemon build runGameTestServer -Pmode=tests"
+  "name": "client-all-fabric",
+  "dir": "client-check-fabric",
+  "run": "bash run.sh"
  },
  {
-  "name": "minecart-forge-stories",
-  "dir": "furnace-minecart-forge",
-  "run": "./gradlew --no-daemon runGameTestServer -Pmode=stories"
+  "name": "pigman-fabric-tests",
+  "dir": "zombie-pigman-fabric",
+  "run": "./gradlew --no-daemon build runGameTestServer"
  },
  {
-  "name": "minecart-forge-compare",
-  "dir": "furnace-minecart-forge",
-  "run": "./gradlew --no-daemon runGameTestServer -Pvanilla -Pmode=record && cp build/minecart/vanilla.txt.gz src/gametest/resources/baseline/ && cp build/minecart/vanilla.txt.gz build/minecart/vanilla-gz.csv && ./gradlew --no-daemon runGameTestServer -Pmode=compare"
+  "name": "pigman-fabric-server",
+  "dir": "zombie-pigman-fabric",
+  "run": "./gradlew --no-daemon prepareServer && r=0; for s in 1-spawning 2-walk 3-restart 4-without; do bash tools/server/check.sh $s || r=1; done; exit $r"
  },
  {
-  "name": "minecart-forge-shoves",
-  "dir": "furnace-minecart-forge",
-  "run": "./gradlew --no-daemon runGameTestServer -Pmode=shoves"
+  "name": "pigman-forge-tests",
+  "dir": "zombie-pigman-forge",
+  "run": "./gradlew --no-daemon build runGameTestServer"
  },
  {
-  "name": "minecart-forge-sweep",
-  "dir": "furnace-minecart-forge",
-  "run": "./gradlew --no-daemon runGameTestServer -Pmode=sweep"
- },
- {
-  "name": "minecart-forge-deadend",
-  "dir": "furnace-minecart-forge",
-  "run": "./gradlew --no-daemon runGameTestServer -Pmode=deadend"
- },
- {
-  "name": "minecart-forge-starts",
-  "dir": "furnace-minecart-forge",
-  "run": "./gradlew --no-daemon runGameTestServer -Pmode=starts"
- },
- {
-  "name": "minecart-forge-twice",
-  "dir": "furnace-minecart-forge",
-  "run": "./gradlew --no-daemon runGameTestServer -Pmode=tests -Pbreak=twice"
- },
- {
-  "name": "minecart-forge-server",
-  "dir": "furnace-minecart-forge",
-  "run": "./gradlew --no-daemon build writeServer && bash tools/server/check.sh && for s in 1-save 2-restart 3-without; do echo \"=== $s\"; cat run/server/$s.log; done"
+  "name": "pigman-neoforge-tests",
+  "dir": "zombie-pigman",
+  "run": "./gradlew --no-daemon build runGameTestServer"
  }
 ]

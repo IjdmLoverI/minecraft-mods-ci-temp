@@ -20,6 +20,9 @@ BELT = [(88, 47, 31), (80, 42, 28)]
 HOOF = [(118, 52, 50), (104, 44, 43)]
 KEY = {"p": PINK, "r": RAW, "g": ROT, "s": SKULL, "b": RIB, "c": CLOTH, "D": BELT, "h": HOOF,
        "S": [(246, 178, 170), (242, 170, 163)], "n": (140, 62, 64), "w": (250, 248, 244), "k": (24, 20, 22), "d": (70, 34, 34)}
+# Single colours for the touch-ups of the bare skull. They take nothing from the random numbers, so the rest of the skin stays as it was.
+KEY.update({"1": (30, 30, 27), "2": (62, 66, 52), "3": (150, 153, 140), "4": (190, 191, 182), "5": (205, 205, 197), "6": (176, 178, 167),
+            "7": (222, 220, 208), "8": (120, 108, 97), "9": (98, 131, 60), "0": (124, 78, 72)})
 
 
 def put(x, y, pal):
@@ -141,6 +144,9 @@ for i, x0 in enumerate((0, 4, 8, 12)):
     draw(x0, 20, [row[i:] + row[:i] for row in LEG])
 fill(4, 16, 4, 4, CLOTH)
 fill(8, 16, 4, 4, HOOF)
+# the skull half: a small sunken eye, bone up to the middle of the face, worn teeth
+draw(8, 8, ["........", "........", "........", "1236....", "659.....", "..0.....", "..4.....", "78789..."])
+draw(0, 8, ["........", "........", ".......4", "......53", "........", "......6.", ".....787", "........"])
 img.save(FOLDER + "entity/zombie_pigman.png")
 
 # ---- baby: the game's small zombie has its own, smaller layout ----
@@ -172,6 +178,8 @@ for u in (0, 8):                         # legs
     draw(u, 18, ["cccccccc", "DcDDcDDc", "gprpgprp", "hhhhhhhh"])
     fill(u + 2, 16, 2, 2, CLOTH)
     fill(u + 4, 16, 2, 2, HOOF)
+draw(9, 9, ["......", "......", "12....", ".9....", ".0....", "787..."])
+draw(3, 9, ["......", "......", ".....4", "......", "....6.", "......"])
 img.save(FOLDER + "entity/zombie_pigman_baby.png")
 
 # ---- spawn egg, 16x16 ----

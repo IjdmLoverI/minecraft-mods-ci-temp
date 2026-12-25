@@ -17,7 +17,7 @@ Prism Launcher:
 
 1. Open the instance (Minecraft 26.3), Edit > Version. If there is no Fabric Loader in the list: Install Loader > Fabric, version 0.20.1 or newer.
 2. Edit > Mods > Add file, choose the Fabric API jar (`fabric-api-0.170.0+26.3.jar` or newer for 26.3). Skip this if it is already there.
-3. Add file again, choose `classicpigman-fabric-26.3-1.0.1.jar`.
+3. Add file again, choose `classicpigman-fabric-26.3-1.0.2.jar`.
 
 For a server with Fabric Loader, put both jars in its `mods` folder. The players need both too.
 

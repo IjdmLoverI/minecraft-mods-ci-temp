@@ -77,7 +77,7 @@ them for that train.
 - If you remove the mod, the world opens normally and the bugs are back.
 
 When a cart follows and when it is let go is written down in `docs/rules.md`. The measurements in `docs/reproduction.md` were made with the NeoForge
-version; the long series of drives and pushes were not repeated with Forge.
+version. The drives and pushes were run again with Forge and passed, the tables were not made anew.
 
 ## Build
 

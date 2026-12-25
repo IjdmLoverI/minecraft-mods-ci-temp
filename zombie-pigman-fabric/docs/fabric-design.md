@@ -213,4 +213,4 @@ After that, as for NeoForge: real server with the finished jar (`tools/server`: 
 
 - No mixin. `classicpigman$allowOwnPigman` stays held back until a test with a real mod shows that it is needed.
 - As long as mods that control spawning are not tested on Fabric, the README says so, and names data packs as the sure way.
-- The version is 1.0.1, the same as for NeoForge.
+- The version is 1.0.2, the same as for NeoForge.

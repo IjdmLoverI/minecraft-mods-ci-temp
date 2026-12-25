@@ -43,6 +43,9 @@ scene pigmen
 /say pigmen: 2 wanted
 /execute if entity @e[type=classicpigman:zombie_pigman]
 shot pigmen-adult-baby-and-zombified-piglin 2.500 -59.920 5.200 -180.000 9.660
+shot pigman-face-front 0.500 -60.000 2.300 -180.000 0.000
+shot pigman-face-skull-side -0.900 -60.000 1.900 -135.000 0.000
+shot pigman-baby-face 2.500 -60.000 2.300 -180.000 24.000
 scene train
 /kill @e[type=!minecraft:player]
 /fill -6 -60 -10 24 -52 8 minecraft:air

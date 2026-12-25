@@ -12,7 +12,7 @@ A NeoForge mod for Minecraft Java 26.3. It brings back the Zombie Pigman from be
 ## Installing it in Prism Launcher
 
 1. Make an instance with Minecraft 26.3 and NeoForge (26.3.0.119 or newer), or open the one you have.
-2. Select it, press **Edit**, open **Mods**, press **Add file** and choose `classicpigman-1.0.1.jar`.
+2. Select it, press **Edit**, open **Mods**, press **Add file** and choose `classicpigman-1.0.2.jar`.
 3. Start the game.
 
 For a server, put the jar in its `mods` folder. The players need it too.
